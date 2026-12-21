@@ -1067,7 +1067,9 @@ $('scoutForm').addEventListener('submit',event=>{
   $('scoutStatusText').textContent='Se ha abierto una búsqueda de páginas públicas de la FCBQ. Comprueba que cada resultado corresponde a la temporada y equipo correctos.';
   $('scoutQueryPreview').hidden=false;
   $('scoutQueryPreview').textContent='Búsqueda: '+query;
-  const opened=window.open(url,'_blank','noopener,noreferrer');
+  $('scoutFallbackLink')?.remove();
+  const opened=window.open(url,'_blank');
+  if(opened)opened.opener=null;
   if(!opened){
     $('scoutStatusText').textContent='El navegador ha bloqueado la pestaña. Permite ventanas emergentes para BJ Hub o utiliza el enlace de búsqueda que aparece debajo.';
     const link=document.createElement('a');
