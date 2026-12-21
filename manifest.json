@@ -1,19 +1,20 @@
-
 {
-  "name": "BJ Hub Basketball",
+  "name": "BJ Hub | Basketball Performance",
   "short_name": "BJ Hub",
-  "description": "Tu centro de baloncesto y organización semanal",
+  "description": "Estadísticas de baloncesto, temporadas, objetivos y agenda semanal.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#090d0b",
   "theme_color": "#090d0b",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
