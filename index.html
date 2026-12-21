@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d0b">
+  <meta name="description" content="BJ Hub: tu centro de baloncesto, objetivos y organización.">
+  <title>BJ Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg:#090d0b;--panel:#111815;--panel2:#18221b;
+      --green:#b7ff5a;--text:#f4f7f2;--muted:#87928a;
+      --border:#26332a;--blue:#69aaff;--orange:#ffb65c;
+      --purple:#bd9aff;--red:#ff7777;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh;padding-bottom:100px}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:1050px;margin:auto;padding:20px 17px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:950;letter-spacing:-1px}
+    .logo{width:39px;height:39px;border-radius:13px;background:var(--green);color:#10170c;display:grid;place-items:center;font-size:23px}
+    .brand span{color:var(--green)}
+    .avatar{width:39px;height:39px;border-radius:50%;background:var(--panel2);border:1px solid var(--border);display:grid;place-items:center;font-weight:800}
+    .eyebrow{font-size:10px;color:var(--green);font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(28px,6vw,39px);letter-spacing:-1.7px;margin:7px 0}
+    h2{font-size:17px;letter-spacing:-.4px}
+    .sub{font-size:13px;color:var(--muted);line-height:1.55}
+    .page{display:none}.page.active{display:block}
+    .hero{margin:22px 0;background:linear-gradient(120deg,#203622,#111a14 70%,#1b281b);border:1px solid #344b32;border-radius:24px;padding:24px;position:relative;overflow:hidden}
+    .hero:after{content:"🏀";position:absolute;right:5px;bottom:-24px;font-size:130px;opacity:.13;transform:rotate(-18deg)}
+    .hero h2{font-size:25px;margin:9px 0;max-width:250px}
+    .hero p{color:#bdc9bd;font-size:13px;line-height:1.6;max-width:260px}
+    .primary{background:var(--green);color:#10170c;border:0;border-radius:12px;padding:12px 17px;font-weight:900;min-height:45px}
+    .secondary{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:11px;padding:10px 13px;min-height:43px}
+    .danger{color:var(--red)}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px;gap:10px}
+    .section-head small{color:var(--muted);font-size:11px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .stat,.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px;min-width:0}
+    .stat .symbol{font-size:18px}
+    .stat strong{display:block;font-size:26px;letter-spacing:-1px;margin:9px 0 3px}
+    .stat small{font-size:11px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}
+    .chart{height:180px;margin-top:14px}
+    .chart svg{width:100%;height:100%;overflow:visible}
+    .chart-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:7px}
+    .match{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+    .match:last-child{border:0;padding-bottom:0}
+    .match strong{font-size:13px;display:block}
+    .match small{font-size:11px;color:var(--muted)}
+    .score{font-weight:900;font-size:17px}
+    .empty{color:var(--muted);font-size:12px;line-height:1.6;padding:14px 0}
+    .field{margin:13px 0}
+    label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+    input,select,textarea{width:100%;background:#0b110d;color:var(--text);border:1px solid var(--border);border-radius:11px;padding:12px;outline:none;min-height:44px}
+    textarea{resize:vertical;min-height:75px}
+    input:focus,select:focus,textarea:focus{border-color:var(--green)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .wide{grid-column:1/-1}
+    .page-title{font-size:29px;margin:8px 0 4px;letter-spacing:-1px}
+    .weekbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 14px}
+    .weekbar strong{font-size:18px;letter-spacing:-.5px}
+    .arrows{display:flex;gap:7px}
+    .arrow{width:39px;height:39px;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:white;font-size:20px}
+    .weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+    .day{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:13px;min-width:0;min-height:76px;padding:9px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+    .day .letter{font-size:10px;color:var(--muted);font-weight:800}
+    .day .number{font-size:17px;font-weight:850}
+    .day .dot{width:5px;height:5px;border-radius:50%;background:transparent}
+    .day.has-events .dot{background:var(--green)}
+    .day.selected{background:var(--green);border-color:var(--green);color:#10170c}
+    .day.selected .letter{color:#34452a}
+    .day.selected .dot{background:#10170c}
+    .agenda-date{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px}
+    .agenda-date h2{font-size:18px}
+    .event{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+    .event:last-child{border-bottom:0}
+    .event-time{font-size:11px;color:var(--muted);width:43px;padding-top:3px;flex-shrink:0}
+    .event-bar{width:4px;min-height:43px;border-radius:5px;flex-shrink:0}
+    .event-main{flex:1;min-width:0}
+    .event-main strong{font-size:13px;display:block;overflow-wrap:anywhere}
+    .event-main p{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+    .event-actions{display:flex;gap:5px}
+    .icon-btn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:4px}
+    .done .event-main strong{text-decoration:line-through;color:var(--muted)}
+    .category{display:inline-block;font-size:9px;font-weight:850;border-radius:6px;padding:4px 7px;margin-top:7px;background:var(--panel2);color:var(--green)}
+    .category.Estudios{color:var(--blue)}.category.Personal{color:var(--purple)}.category.Basket{color:var(--green)}
+    .goal-card{margin-bottom:11px}
+    .goal-card h3{font-size:14px;margin-bottom:7px}
+    .goal-card p{font-size:11px;color:var(--muted);margin-bottom:12px}
+    .track{height:7px;background:#29342c;border-radius:20px;overflow:hidden}
+    .fill{height:100%;background:var(--green);border-radius:20px}
+    .goal-actions{display:flex;gap:8px;margin-top:12px}
+    .goal-actions button{flex:1}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:rgba(12,17,14,.96);backdrop-filter:blur(18px);border-top:1px solid var(--border);padding:9px 4px max(9px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+    .nav-inner{width:100%;max-width:650px;display:flex;justify-content:space-around}
+    .nav-btn{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:55px;min-height:48px}
+    .nav-btn .ico{font-size:19px}
+    .nav-btn.active{color:var(--green)}
+    .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--green);color:#10170c;padding:12px 18px;border-radius:12px;font-size:12px;font-weight:850;display:none;z-index:10;white-space:nowrap}
+    @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.app{padding:17px 14px}.day{min-height:70px}.day .number{font-size:16px}.weekdays{gap:4px}.nav-btn{min-width:48px;font-size:9px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">B</div>BJ <span>HUB</span></div>
+    <div class="avatar">J</div>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section class="page active" id="home">
+      <div class="eyebrow">PLAYER DASHBOARD</div>
+      <h1>Tu juego. Tus números.</h1>
+      <p class="sub">Tu espacio para mejorar dentro y fuera de la pista.</p>
+      <div class="hero">
+        <div class="eyebrow">THE GRIND NEVER STOPS</div>
+        <h2>Un partido más.<br>Un nivel más.</h2>
+        <p>Organiza tu semana, registra tus partidos y sigue tu evolución.</p>
+        <button class="primary" onclick="showPage('agenda')">Ver mi semana ↗</button>
+      </div>
+      <div class="section-head"><h2>Resumen de temporada</h2><small id="gameCount">0 partidos</small></div>
+      <div class="stats">
+        <div class="stat"><div class="symbol">🏀</div><strong id="points">0</strong><small>Puntos totales</small></div>
+        <div class="stat"><div class="symbol">💪</div><strong id="rebounds">0</strong><small>Rebotes</small></div>
+        <div class="stat"><div class="symbol">🎯</div><strong id="assists">0</strong><small>Asistencias</small></div>
+        <div class="stat"><div class="symbol">⚡</div><strong id="average">0</strong><small>Pts / partido</small></div>
+      </div>
+      <div class="section-head"><h2>Rendimiento</h2><small>Puntos por partido</small></div>
+      <div class="card">
+        <div class="chart" id="chart"></div>
+        <div class="chart-labels"><span>Partidos anteriores</span><span>Últimos partidos</span></div>
+      </div>
+      <div class="section-head"><h2>Próximas actividades</h2><small>Tu agenda</small></div>
+      <div class="card" id="upcoming"></div>
+      <div class="section-head"><h2>Últimos partidos</h2></div>
+      <div class="card" id="recent"></div>
+    </section>
+
+    <!-- BASKET -->
+    <section class="page" id="basket">
+      <div class="eyebrow">BASKETBALL</div>
+      <h1 class="page-title">Tus partidos</h1>
+      <p class="sub">Registra tus estadísticas después de cada partido.</p>
+      <div class="card" style="margin-top:20px">
+        <h2>Nuevo partido</h2>
+        <form id="gameForm">
+          <div class="field"><label for="opponent">Rival</label><input id="opponent" placeholder="Ej. Joventut" required></div>
+          <div class="form-grid">
+            <div class="field"><label for="gameDate">Fecha</label><input id="gameDate" type="date" required></div>
+            <div class="field"><label for="result">Puntos del equipo</label><input id="result" type="number" min="0" placeholder="Ej. 65"></div>
+            <div class="field"><label for="pointsInput">Tus puntos</label><input id="pointsInput" type="number" min="0" value="0"></div>
+            <div class="field"><label for="reboundsInput">Rebotes</label><input id="reboundsInput" type="number" min="0" value="0"></div>
+            <div class="field"><label for="assistsInput">Asistencias</label><input id="assistsInput" type="number" min="0" value="0"></div>
+            <div class="field"><label for="stealsInput">Robos</label><input id="stealsInput" type="number" min="0" value="0"></div>
+          </div>
+          <button class="primary" style="width:100%;margin-top:5px" type="submit">Guardar partido</button>
+        </form>
+      </div>
+      <div class="section-head"><h2>Historial completo</h2></div>
+      <div class="card" id="allGames"></div>
+    </section>
+
+    <!-- AGENDA -->
+    <section class="page" id="agenda">
+      <div class="eyebrow">WEEK PLANNER</div>
+      <h1 class="page-title">Tu semana.</h1>
+      <p class="sub">Organiza tus entrenamientos, estudios y tiempo libre.</p>
+
+      <div class="weekbar">
+        <strong id="weekLabel">Esta semana</strong>
+        <div class="arrows">
+          <button class="arrow" onclick="changeWeek(-1)" aria-label="Semana anterior">‹</button>
+          <button class="arrow" onclick="changeWeek(1)" aria-label="Semana siguiente">›</button>
+        </div>
+      </div>
+      <div class="weekdays" id="weekDays"></div>
+
+      <div class="agenda-date">
+        <h2 id="selectedDateLabel">Lunes</h2>
+        <button class="secondary" onclick="openTaskForm()">＋ Añadir</button>
+      </div>
+
+      <div class="card" id="dayEvents">
+        <div class="empty">Todavía no tienes actividades para este día.</div>
+      </div>
+
+      <div class="section-head"><h2>Añadir actividad</h2><small>Planifica tu día</small></div>
+      <div class="card" id="taskFormCard">
+        <form id="taskForm">
+          <div class="field">
+            <label for="taskTitle">Nombre de la actividad</label>
+            <input id="taskTitle" placeholder="Ej. Entrenamiento de basket" required>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="taskDate">Día</label><input id="taskDate" type="date" required></div>
+            <div class="field"><label for="taskTime">Hora</label><input id="taskTime" type="time"></div>
+            <div class="field wide">
+              <label for="taskCategory">Categoría</label>
+              <select id="taskCategory">
+                <option>Basket</option><option>Estudios</option><option>Personal</option>
+              </select>
+            </div>
+            <div class="field wide">
+              <label for="taskDescription">Descripción (opcional)</label>
+              <textarea id="taskDescription" placeholder="Detalles de la actividad..."></textarea>
+            </div>
+          </div>
+          <button class="primary" type="submit" style="width:100%">Guardar actividad</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- OBJETIVOS -->
+    <section class="page" id="goals">
+      <div class="eyebrow">PROGRESS TRACKER</div>
+      <h1 class="page-title">Objetivos</h1>
+      <p class="sub">Pequeños avances. Grandes resultados.</p>
+      <div class="card" style="margin-top:20px">
+        <h2>Nuevo objetivo</h2>
+        <div class="field" style="margin-top:15px"><label for="goalName">Nombre del objetivo</label><input id="goalName" placeholder="Ej. Mejorar el tiro"></div>
+        <div class="field"><label for="goalTarget">Meta numérica</label><input id="goalTarget" type="number" min="1" placeholder="Ej. 20"></div>
+        <button class="primary" onclick="addGoal()">＋ Crear objetivo</button>
+      </div>
+      <div class="section-head"><h2>Mis objetivos</h2></div>
+      <div id="goalList"></div>
+    </section>
+
+    <!-- ANALISIS -->
+    <section class="page" id="analysis">
+      <div class="eyebrow">BJ PERFORMANCE</div>
+      <h1 class="page-title">Tu análisis.</h1>
+      <p class="sub">Una visión de tu rendimiento durante la temporada.</p>
+      <div class="card" style="margin-top:20px">
+        <div class="eyebrow">SEASON REPORT</div>
+        <h2 style="font-size:22px;margin:10px 0">Tu rendimiento</h2>
+        <p class="sub" id="analysisText">Registra partidos para generar tu análisis.</p>
+      </div>
+      <div class="section-head"><h2>Medias por partido</h2></div>
+      <div class="stats">
+        <div class="stat"><strong id="avgReb">0</strong><small>Rebotes</small></div>
+        <div class="stat"><strong id="avgAst">0</strong><small>Asistencias</small></div>
+        <div class="stat"><strong id="avgStl">0</strong><small>Robos</small></div>
+        <div class="stat"><strong id="totalGames">0</strong><small>Partidos</small></div>
+      </div>
+      <div class="section-head"><h2>Tus datos</h2></div>
+      <div class="card">
+        <p class="sub" style="margin-bottom:13px">Puedes guardar una copia de tus partidos, agenda y objetivos.</p>
+        <button class="secondary" onclick="exportData()">↓ Exportar datos</button>
+        <button class="secondary" onclick="$('importFile').click()">↑ Importar copia</button>
+        <input id="importFile" type="file" accept="application/json" hidden>
+        <p style="margin-top:18px"><button class="secondary danger" onclick="resetData()">Borrar todos mis datos</button></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Inicio</button>
+    <button class="nav-btn" data-page="basket" onclick="showPage('basket')"><span class="ico">🏀</span>Basket</button>
+    <button class="nav-btn" data-page="agenda" onclick="showPage('agenda')"><span class="ico">▦</span>Agenda</button>
+    <button class="nav-btn" data-page="goals" onclick="showPage('goals')"><span class="ico">◎</span>Objetivos</button>
+    <button class="nav-btn" data-page="analysis" onclick="showPage('analysis')"><span class="ico">✦</span>Análisis</button>
+  </div>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const read = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+};
+let games = read('bj_games', []);
+let goals = read('bj_goals', []);
+let tasks = read('bj_tasks', []);
+let selectedDate = dateKey(new Date());
+let weekOffset = 0;
+
+function dateKey(date) {
+  const d = new Date(date);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function fromKey(key) {
+  const [y,m,d] = key.split('-').map(Number);
+  return new Date(y,m-1,d);
+}
+function addDays(date, amount) {
+  const d = new Date(date);
+  d.setDate(d.getDate()+amount);
+  return d;
+}
+function mondayOf(date) {
+  const d = new Date(date);
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate() - ((d.getDay()+6)%7));
+  return d;
+}
+function save() {
+  localStorage.setItem('bj_games',JSON.stringify(games));
+  localStorage.setItem('bj_goals',JSON.stringify(goals));
+  localStorage.setItem('bj_tasks',JSON.stringify(tasks));
+}
+function safe(value) {
+  return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function toast(message) {
+  $('toast').textContent=message;
+  $('toast').style.display='block';
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>$('toast').style.display='none',2200);
+}
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  $(page).classList.add('active');
+  document.querySelector(`[data-page="${page}"]`).classList.add('active');
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function sum(key) { return games.reduce((n,g)=>n+Number(g[key]||0),0); }
+function avg(key) { return games.length?(sum(key)/games.length).toFixed(1):'0'; }
+function dateText(key, options={weekday:'long',day:'numeric',month:'long'}) {
+  return new Intl.DateTimeFormat('es-ES',options).format(fromKey(key));
+}
+
+/* AGENDA SEMANAL */
+function changeWeek(amount) {
+  weekOffset += amount;
+  selectedDate = dateKey(addDays(mondayOf(new Date()),weekOffset*7));
+  renderAgenda();
+}
+function selectDay(key) {
+  selectedDate=key;
+  renderAgenda();
+}
+function renderAgenda() {
+  const monday=addDays(mondayOf(new Date()),weekOffset*7);
+  const sunday=addDays(monday,6);
+  const fmt={day:'numeric',month:'short'};
+  $('weekLabel').textContent=`${dateText(dateKey(monday),fmt)} - ${dateText(dateKey(sunday),fmt)}`;
+
+  const names=['L','M','X','J','V','S','D'];
+  $('weekDays').innerHTML=Array.from({length:7},(_,i)=>{
+    const date=addDays(monday,i),key=dateKey(date);
+    const has=tasks.some(t=>t.date===key);
+    return `<button class="day ${key===selectedDate?'selected':''} ${has?'has-events':''}" onclick="selectDay('${key}')">
+      <span class="letter">${names[i]}</span><span class="number">${date.getDate()}</span><span class="dot"></span>
+    </button>`;
+  }).join('');
+
+  $('selectedDateLabel').textContent=dateText(selectedDate);
+  const todays=tasks.filter(t=>t.date===selectedDate).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  $('dayEvents').innerHTML=todays.length?todays.map(t=>{
+    const i=tasks.indexOf(t);
+    const color=t.category==='Basket'?'var(--green)':t.category==='Estudios'?'var(--blue)':'var(--purple)';
+    return `<div class="event ${t.done?'done':''}">
+      <div class="event-time">${safe(t.time||'Todo el día')}</div>
+      <div class="event-bar" style="background:${color}"></div>
+      <div class="event-main">
+        <strong>${safe(t.title)}</strong>
+        ${t.description?`<p>${safe(t.description)}</p>`:''}
+        <span class="category ${safe(t.category)}">${safe(t.category)}</span>
+      </div>
+      <div class="event-actions">
+        <button class="icon-btn" title="Completar" onclick="toggleTask(${i})">${t.done?'↶':'✓'}</button>
+        <button class="icon-btn" title="Eliminar" onclick="deleteTask(${i})">×</button>
+      </div>
+    </div>`;
+  }).join(''):'<div class="empty">No tienes actividades para este día.<br>Usa «Añadir actividad» para organizarlo.</div>';
+}
+function openTaskForm() {
+  $('taskDate').value=selectedDate;
+  $('taskTitle').focus();
+  $('taskFormCard').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('taskForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  tasks.push({
+    title:$('taskTitle').value.trim(),
+    date:$('taskDate').value,
+    time:$('taskTime').value,
+    category:$('taskCategory').value,
+    description:$('taskDescription').value.trim(),
+    done:false
+  });
+  selectedDate=$('taskDate').value;
+  weekOffset=Math.round((mondayOf(fromKey(selectedDate))-mondayOf(new Date()))/604800000);
+  save();e.target.reset();$('taskDate').value=selectedDate;
+  render();toast('Actividad guardada');
+});
+function toggleTask(i) {
+  tasks[i].done=!tasks[i].done;save();render();
+}
+function deleteTask(i) {
+  if(confirm('¿Eliminar esta actividad?')){tasks.splice(i,1);save();render();}
+}
+
+/* PARTIDOS */
+function gameHTML(g) {
+  return `<div class="match"><div><strong>${safe(g.opponent)}</strong><small>${safe(g.date)} · ${g.points} pts · ${g.rebounds} reb</small></div><div class="score">${g.result===''?'—':safe(g.result)}</div></div>`;
+}
+$('gameForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  games.push({
+    opponent:$('opponent').value.trim(),date:$('gameDate').value,
+    result:$('result').value,points:Number($('pointsInput').value||0),
+    rebounds:Number($('reboundsInput').value||0),
+    assists:Number($('assistsInput').value||0),steals:Number($('stealsInput').value||0)
+  });
+  save();e.target.reset();
+  ['pointsInput','reboundsInput','assistsInput','stealsInput'].forEach(id=>$(id).value=0);
+  render();toast('Partido guardado');showPage('home');
+});
+function renderGames() {
+  $('recent').innerHTML=games.length?[...games].slice(-3).reverse().map(gameHTML).join(''):'<div class="empty">Todavía no hay partidos registrados.</div>';
+  $('allGames').innerHTML=games.length?[...games].reverse().map(gameHTML).join(''):'<div class="empty">Tu historial aparecerá aquí.</div>';
+  $('gameCount').textContent=`${games.length} partidos`;
+}
+
+/* GRAFICO */
+function renderChart() {
+  const data=games.slice(-7);
+  if(!data.length){$('chart').innerHTML='<div class="empty">Tu gráfico aparecerá cuando registres partidos.</div>';return;}
+  const max=Math.max(10,...data.map(g=>Number(g.points)));
+  const bars=data.map((g,i)=>{
+    const slot=100/data.length,x=i*slot+slot*.15,w=slot*.7;
+    const h=Number(g.points)/max*135;
+    return `<rect x="${x}" y="${145-h}" width="${w}" height="${h}" rx="2" fill="#b7ff5a"/>`;
+  }).join('');
+  $('chart').innerHTML=`<svg viewBox="0 0 100 150" preserveAspectRatio="none">
+    <line x1="0" y1="10" x2="100" y2="10" stroke="#29342c" stroke-dasharray="2 2"/>
+    <line x1="0" y1="75" x2="100" y2="75" stroke="#29342c" stroke-dasharray="2 2"/>
+    <line x1="0" y1="145" x2="100" y2="145" stroke="#29342c"/>
+    ${bars}</svg>`;
+}
+
+/* OBJETIVOS */
+function addGoal() {
+  const name=$('goalName').value.trim(),target=Number($('goalTarget').value);
+  if(!name||target<1)return toast('Completa los datos del objetivo');
+  goals.push({name,target,progress:0});
+  $('goalName').value='';$('goalTarget').value='';
+  save();render();toast('Objetivo creado');
+}
+function progressGoal(i) {
+  goals[i].progress=Math.min(goals[i].target,goals[i].progress+1);
+  save();render();
+}
+function deleteGoal(i) {
+  if(confirm('¿Eliminar este objetivo?')){goals.splice(i,1);save();render();}
+}
+function renderGoals() {
+  $('goalList').innerHTML=goals.length?goals.map((g,i)=>{
+    const pct=Math.min(100,Math.round(g.progress/g.target*100));
+    return `<div class="card goal-card"><h3>${safe(g.name)}</h3>
+      <p>${g.progress} de ${g.target} completados</p>
+      <div class="track"><div class="fill" style="width:${pct}%"></div></div>
+      <div class="section-head" style="margin:9px 0 0"><small>Progreso</small><small style="color:var(--green)">${pct}%</small></div>
+      <div class="goal-actions"><button class="secondary" onclick="progressGoal(${i})">＋ Avanzar</button><button class="secondary" onclick="deleteGoal(${i})">Eliminar</button></div>
+    </div>`;
+  }).join(''):'<div class="card empty">Todavía no tienes objetivos. Crea uno para empezar.</div>';
+}
+
+/* INICIO Y ANALISIS */
+function renderUpcoming() {
+  const today=dateKey(new Date());
+  const next=tasks.filter(t=>t.date>=today&&!t.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,4);
+  $('upcoming').innerHTML=next.length?next.map(t=>`<div class="match"><div><strong>${safe(t.title)}</strong><small>${dateText(t.date,{weekday:'short',day:'numeric',month:'short'})} · ${safe(t.time||'Sin hora')}</small></div><span class="category ${safe(t.category)}">${safe(t.category)}</span></div>`).join(''):'<div class="empty">No tienes próximas actividades. Tu semana está libre.</div>';
+}
+function render() {
+  $('points').textContent=sum('points');
+  $('rebounds').textContent=sum('rebounds');
+  $('assists').textContent=sum('assists');
+  $('average').textContent=avg('points');
+  $('avgReb').textContent=avg('rebounds');
+  $('avgAst').textContent=avg('assists');
+  $('avgStl').textContent=avg('steals');
+  $('totalGames').textContent=games.length;
+  $('analysisText').textContent=games.length?
+    `Has jugado ${games.length} partidos. Promedias ${avg('points')} puntos, ${avg('rebounds')} rebotes y ${avg('assists')} asistencias por partido.`:
+    'Registra tu primer partido para empezar a analizar tus estadísticas.';
+  renderChart();renderGames();renderGoals();renderAgenda();renderUpcoming();
+}
+
+/* COPIAS DE SEGURIDAD */
+function exportData() {
+  const blob=new Blob([JSON.stringify({games,goals,tasks},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='bj-hub-backup.json';a.click();URL.revokeObjectURL(url);
+}
+$('importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try {
+    const data=JSON.parse(await file.text());
+    if(!Array.isArray(data.games)||!Array.isArray(data.goals)||!Array.isArray(data.tasks))throw Error();
+    games=data.games;goals=data.goals;tasks=data.tasks;save();render();toast('Datos importados');
+  } catch {toast('Archivo no válido');}
+  e.target.value='';
+});
+function resetData() {
+  if(confirm('¿Seguro que quieres borrar partidos, objetivos y agenda? Esta acción no se puede deshacer.')) {
+    games=[];goals=[];tasks=[];save();render();toast('Datos borrados');
+  }
+}
+
+$('gameDate').value=dateKey(new Date());
+$('taskDate').value=selectedDate;
+render();
+if('serviceWorker' in navigator) {
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
