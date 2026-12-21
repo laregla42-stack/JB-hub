@@ -128,6 +128,32 @@
     .modal h2{margin-bottom:8px}.modal p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:16px}
     .modal-actions{display:flex;gap:8px}.modal-actions>*{flex:1}
     .muted{color:var(--muted)}
+
+    .shot-map-panel{margin:12px 0 16px;padding:14px;background:#0d140f;border:1px solid var(--border);border-radius:15px}
+    .shot-map-intro{font-size:11px;color:var(--muted);line-height:1.55}
+    .shot-controls{display:flex;gap:8px;margin:12px 0}
+    .shot-result-btn{flex:1;min-height:43px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--muted);font-size:12px;font-weight:800}
+    .shot-result-btn.active{border-color:var(--green);background:rgba(183,255,90,.1);color:var(--green)}
+    .shot-result-btn.miss-active{border-color:#ff7777;background:rgba(255,119,119,.1);color:#ff9999}
+    .shot-court{position:relative;width:min(100%,360px);margin:12px auto 10px;aspect-ratio:320/280;overflow:hidden;border:1px solid #526653;border-radius:12px;background:#15241a;touch-action:manipulation;cursor:crosshair;user-select:none}
+    .shot-court svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .shot-markers{position:absolute;inset:0;pointer-events:none}
+    .shot-marker{position:absolute;width:13px;height:13px;transform:translate(-50%,-50%);border:2px solid #f4f7f2;border-radius:50%;box-shadow:0 1px 5px #0009}
+    .shot-marker.made{background:var(--green)}
+    .shot-marker.miss{background:#ff7777}
+    .shot-map-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}
+    .shot-map-meta strong{font-size:12px}
+    .shot-map-meta span{color:var(--green);font-weight:800}
+    .shot-zone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+    .shot-zone{display:flex;justify-content:space-between;gap:6px;padding:9px 10px;background:var(--panel);border:1px solid var(--border);border-radius:9px;font-size:10px}
+    .shot-zone span{color:var(--muted)}
+    .shot-zone strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+    .shot-actions{display:flex;gap:8px;margin-top:12px}
+    .shot-actions button{flex:1;min-height:40px;font-size:10px}
+    .shot-court-readonly{cursor:default;pointer-events:none}
+    .shot-legend{display:flex;gap:14px;margin-top:10px;color:var(--muted);font-size:10px}
+    .shot-legend span{display:inline-flex;align-items:center;gap:6px}
+    .shot-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
     @media(max-width:680px){.app{padding:16px 13px 24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}.shot-grid{gap:6px}.shot{padding:8px}.shot input{font-size:13px}.record-grid{gap:6px}.record{padding:10px}.record strong{font-size:19px}}
     @media(max-width:390px){.day{min-height:67px}.day .number{font-size:14px}.weekdays{gap:3px}.nav-btn{min-width:45px;font-size:8px}.weekbar strong{font-size:14px}.shot b{font-size:10px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -209,6 +235,39 @@
             <div class="shot"><b>TIROS LIBRES</b><div class="pair"><input id="ftMade" type="number" min="0" max="100" placeholder="0" aria-label="Tiros libres convertidos"><span>/</span><input id="ftAtt" type="number" min="0" max="100" placeholder="0" aria-label="Tiros libres intentados"></div></div>
           </div>
           <p class="form-hint">Ejemplo: 4 / 8 significa 4 tiros convertidos de 8 intentos. No hace falta rellenarlo todo.</p>
+
+          <div class="subsection">SHOT TRACKER · MAPA DE TIRO</div>
+          <div class="shot-map-panel">
+            <p class="shot-map-intro">Selecciona si el tiro entra o falla y toca la zona aproximada de la pista. Cada toque registra un lanzamiento.</p>
+            <div class="shot-controls">
+              <button class="shot-result-btn active" id="shotMadeBtn" type="button" onclick="setShotResult(true)">✓ Canasta</button>
+              <button class="shot-result-btn" id="shotMissBtn" type="button" onclick="setShotResult(false)">× Fallo</button>
+            </div>
+            <div class="shot-court" id="shotCourt" tabindex="0" role="button" aria-label="Pista interactiva. Toca o pulsa Intro para registrar un tiro.">
+              
+<svg viewBox="0 0 320 280" aria-hidden="true">
+  <rect x="7" y="7" width="306" height="266" rx="8" fill="#17291d" stroke="#82927f" stroke-width="2"/>
+  <rect x="108" y="7" width="104" height="105" fill="#203728" stroke="#82927f" stroke-width="2"/>
+  <path d="M108 112 A52 52 0 0 0 212 112" fill="none" stroke="#82927f" stroke-width="2"/>
+  <path d="M22 88 Q160 292 298 88" fill="none" stroke="#b7c4b2" stroke-width="2.5"/>
+  <path d="M22 88 L22 7 M298 88 L298 7" fill="none" stroke="#82927f" stroke-width="2"/>
+  <rect x="144" y="16" width="32" height="4" rx="2" fill="#e9eee5"/>
+  <circle cx="160" cy="31" r="10" fill="none" stroke="#ffb65c" stroke-width="3"/>
+  <path d="M145 31 H175" stroke="#ffb65c" stroke-width="1.5"/>
+  <path d="M7 7 H313" stroke="#82927f" stroke-width="2"/>
+  <text x="160" y="259" text-anchor="middle" fill="#91a390" font-size="9" letter-spacing="2">MEDIA PISTA</text>
+</svg>
+              <div class="shot-markers" id="shotMarkers"></div>
+            </div>
+            <div class="shot-legend"><span><i style="background:var(--green)"></i>Canasta</span><span><i style="background:#ff7777"></i>Fallo</span></div>
+            <div class="shot-map-meta" style="margin-top:12px"><strong id="shotMapCount">0 tiros registrados</strong><span id="shotMapRate">—</span></div>
+            <div class="shot-zone-grid" id="shotZoneSummary"><p class="form-hint">Tus porcentajes por zona aparecerán aquí.</p></div>
+            <div class="shot-actions">
+              <button class="secondary" id="undoShotBtn" type="button" onclick="undoShot()" disabled>Deshacer último</button>
+              <button class="secondary" id="clearShotBtn" type="button" onclick="clearShotMap()" disabled>Vaciar mapa</button>
+            </div>
+          </div>
+          <p class="form-hint">El mapa es opcional. Los porcentajes generales de tiro de arriba se mantienen independientes.</p>
           <div class="field"><label for="gameNotes">Notas (opcional)</label><textarea id="gameNotes" maxlength="300" placeholder="Sensaciones, detalles del partido..."></textarea></div>
           <div class="form-actions"><button class="primary" id="saveGameBtn" type="submit">Guardar partido</button><button class="secondary" id="cancelEditBtn" type="button" onclick="cancelGameEdit()" hidden>Cancelar</button></div>
         </form>
@@ -271,6 +330,30 @@
         <div class="shooting-row"><span>3 puntos</span><strong id="threePct">—</strong></div>
         <div class="shooting-row"><span>Tiros libres</span><strong id="ftPct">—</strong></div>
         <div class="shooting-row"><span>Tiro de campo total</span><strong id="allFgPct">—</strong></div>
+      </div>
+
+      <div class="section-head"><h2>Mapa de tiro</h2><small>Temporada seleccionada</small></div>
+      <div class="card">
+        <p class="form-hint">Distribución de los lanzamientos registrados en el Shot Tracker.</p>
+        <div class="shot-court shot-court-readonly" id="analysisShotCourt">
+          
+<svg viewBox="0 0 320 280" aria-hidden="true">
+  <rect x="7" y="7" width="306" height="266" rx="8" fill="#17291d" stroke="#82927f" stroke-width="2"/>
+  <rect x="108" y="7" width="104" height="105" fill="#203728" stroke="#82927f" stroke-width="2"/>
+  <path d="M108 112 A52 52 0 0 0 212 112" fill="none" stroke="#82927f" stroke-width="2"/>
+  <path d="M22 88 Q160 292 298 88" fill="none" stroke="#b7c4b2" stroke-width="2.5"/>
+  <path d="M22 88 L22 7 M298 88 L298 7" fill="none" stroke="#82927f" stroke-width="2"/>
+  <rect x="144" y="16" width="32" height="4" rx="2" fill="#e9eee5"/>
+  <circle cx="160" cy="31" r="10" fill="none" stroke="#ffb65c" stroke-width="3"/>
+  <path d="M145 31 H175" stroke="#ffb65c" stroke-width="1.5"/>
+  <path d="M7 7 H313" stroke="#82927f" stroke-width="2"/>
+  <text x="160" y="259" text-anchor="middle" fill="#91a390" font-size="9" letter-spacing="2">MEDIA PISTA</text>
+</svg>
+          <div class="shot-markers" id="analysisShotMarkers"></div>
+        </div>
+        <div class="shot-legend"><span><i style="background:var(--green)"></i>Canasta</span><span><i style="background:#ff7777"></i>Fallo</span></div>
+        <div class="shot-map-meta" style="margin-top:12px"><strong id="analysisShotCount">Sin tiros registrados</strong><span id="analysisShotRate">—</span></div>
+        <div class="shot-zone-grid" id="analysisZoneSummary"><p class="form-hint">Registra tiros en un partido para ver el mapa.</p></div>
       </div>
       <div class="section-head"><h2>Otros promedios</h2></div>
       <div class="stats">
@@ -347,6 +430,95 @@ function save(){
   }catch(error){toast('No se pudieron guardar los datos. Exporta una copia.');return false;}
 }
 function safeId(value){const id=String(value||'');return /^[a-zA-Z0-9_-]{1,80}$/.test(id)?id:uid();}
+
+function shotDetails(x,y){
+  const distance=Math.hypot(x-160,y-31);
+  const points=distance>=150?3:2;
+  let zone;
+  if(points===3){
+    zone=x<78?'Triple esquina izquierda':x>242?'Triple esquina derecha':'Triple frontal';
+  }else if(x>=108&&x<=212&&y<=125){
+    zone='Pintura';
+  }else if(x<108){
+    zone='Media distancia izquierda';
+  }else if(x>212){
+    zone='Media distancia derecha';
+  }else{
+    zone='Media distancia frontal';
+  }
+  return {points,zone};
+}
+function normalizeShot(shot){
+  const x=Math.max(0,Math.min(320,number(shot.x)));
+  const y=Math.max(0,Math.min(280,number(shot.y)));
+  const details=shotDetails(x,y);
+  return {id:safeId(shot.id),x,y,made:Boolean(shot.made),points:details.points,zone:details.zone};
+}
+function shotMarkersHTML(shots){
+  return shots.slice(-180).map(shot=>'<span class="shot-marker '+(shot.made?'made':'miss')+'" style="left:'+(shot.x/320*100)+'%;top:'+(shot.y/280*100)+'%"></span>').join('');
+}
+function shotZoneSummaryHTML(shots){
+  if(!shots.length)return '<p class="form-hint">Todavía no hay tiros registrados.</p>';
+  const zones={};
+  shots.forEach(shot=>{
+    if(!zones[shot.zone])zones[shot.zone]={made:0,total:0};
+    zones[shot.zone].total++;
+    if(shot.made)zones[shot.zone].made++;
+  });
+  return Object.keys(zones).sort((a,b)=>zones[b].total-zones[a].total).map(zone=>{
+    const item=zones[zone];
+    return '<div class="shot-zone"><span>'+safe(zone)+'</span><strong>'+item.made+'/'+item.total+' · '+percent(item.made,item.total)+'</strong></div>';
+  }).join('');
+}
+function renderShotMap(){
+  const markers=$('shotMarkers');
+  if(!markers)return;
+  markers.innerHTML=shotMarkersHTML(shotDraft);
+  const made=shotDraft.filter(shot=>shot.made).length;
+  $('shotMapCount').textContent=shotDraft.length?shotDraft.length+' tiros · '+made+' canastas':'0 tiros registrados';
+  $('shotMapRate').textContent=shotDraft.length?percent(made,shotDraft.length)+' de acierto':'—';
+  $('shotZoneSummary').innerHTML=shotZoneSummaryHTML(shotDraft);
+  $('undoShotBtn').disabled=!shotDraft.length;
+  $('clearShotBtn').disabled=!shotDraft.length;
+  $('shotMadeBtn').classList.toggle('active',shotResultMade);
+  $('shotMissBtn').classList.toggle('miss-active',!shotResultMade);
+  $('shotMissBtn').classList.toggle('active',!shotResultMade);
+}
+function setShotResult(made){
+  shotResultMade=Boolean(made);
+  renderShotMap();
+}
+function addShotAt(x,y){
+  if(shotDraft.length>=200){toast('Máximo de 200 tiros por partido.');return;}
+  shotDraft.push(normalizeShot({id:uid(),x,y,made:shotResultMade}));
+  renderShotMap();
+}
+function handleShotCourtClick(event){
+  const rect=event.currentTarget.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const x=Math.max(0,Math.min(320,(event.clientX-rect.left)/rect.width*320));
+  const y=Math.max(0,Math.min(280,(event.clientY-rect.top)/rect.height*280));
+  addShotAt(x,y);
+}
+function undoShot(){
+  if(!shotDraft.length)return;
+  shotDraft.pop();renderShotMap();
+}
+function clearShotMap(){
+  if(!shotDraft.length)return;
+  openConfirm('Vaciar mapa de tiro','Se eliminarán los tiros registrados en este partido.',()=>{
+    shotDraft=[];renderShotMap();toast('Mapa de tiro vaciado');
+  });
+}
+function renderAnalysisShotMap(list){
+  const shots=list.flatMap(game=>Array.isArray(game.shots)?game.shots:[]);
+  $('analysisShotMarkers').innerHTML=shotMarkersHTML(shots);
+  const made=shots.filter(shot=>shot.made).length;
+  $('analysisShotCount').textContent=shots.length?shots.length+' tiros · '+made+' canastas':'Sin tiros registrados';
+  $('analysisShotRate').textContent=shots.length?percent(made,shots.length)+' de acierto':'—';
+  $('analysisZoneSummary').innerHTML=shotZoneSummaryHTML(shots);
+}
+
 function normalizeGame(g){
   const date=/^\d{4}-\d{2}-\d{2}$/.test(g.date||'')?g.date:todayKey();
   const oldTeam=g.teamScore??g.result??'';
@@ -361,7 +533,7 @@ function normalizeGame(g){
     steals:number(g.steals),blocks:number(g.blocks),turnovers:number(g.turnovers),
     minutes:number(g.minutes),twoMade:number(g.twoMade),twoAtt:number(g.twoAtt),
     threeMade:number(g.threeMade),threeAtt:number(g.threeAtt),ftMade:number(g.ftMade),ftAtt:number(g.ftAtt),
-    shotTracked:hasShotFields,notes:String(g.notes||'').slice(0,300)
+    shotTracked:hasShotFields,shots:Array.isArray(g.shots)?g.shots.slice(0,200).map(normalizeShot):[],notes:String(g.notes||'').slice(0,300)
   };
 }
 function normalizeGoal(g){return {id:safeId(g.id),name:String(g.name||'Objetivo').slice(0,70),target:Math.max(1,number(g.target)||1),progress:Math.min(Math.max(0,number(g.progress)),Math.max(1,number(g.target)||1))};}
@@ -372,6 +544,8 @@ let goals=readArray(STORAGE_KEYS.goals).map(normalizeGoal);
 let tasks=readArray(STORAGE_KEYS.tasks).map(normalizeTask);
 let seasonFilter='all',selectedDate=todayKey(),weekOffset=0,editingGameId=null,editingTaskId=null;
 let modalAction=null;
+let shotDraft=[];
+let shotResultMade=true;
 
 function showPage(page){
   const target=$(page);if(!target)return;
@@ -405,7 +579,7 @@ function seasonOptions(){
 }
 function setSeasonFilter(value){seasonFilter=value;render();}
 function render(){
-  seasonOptions();renderDashboard();renderGames();renderAgenda();renderGoals();renderAnalysis();
+  seasonOptions();renderDashboard();renderGames();renderAgenda();renderGoals();renderAnalysis();renderShotMap();
 }
 
 /* DASHBOARD */
@@ -446,8 +620,10 @@ function formNumber(id){const raw=$(id).value;return raw===''?0:number(raw);}
 function resetGameForm(){
   $('gameForm').reset();$('gameDate').value=todayKey();$('seasonInput').value=seasonForDate(todayKey());
   ['pointsInput','reboundsInput','assistsInput','stealsInput','blocksInput','turnoversInput'].forEach(id=>$(id).value=0);
-  editingGameId=null;$('gameFormTitle').textContent='Nuevo partido';$('saveGameBtn').textContent='Guardar partido';$('cancelEditBtn').hidden=true;
+  editingGameId=null;shotDraft=[];shotResultMade=true;renderShotMap();$('gameFormTitle').textContent='Nuevo partido';$('saveGameBtn').textContent='Guardar partido';$('cancelEditBtn').hidden=true;
 }
+$('shotCourt').addEventListener('click',handleShotCourtClick);
+$('shotCourt').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();addShotAt(160,145);}});
 function validateShots(){
   for(const [name,made,attempts] of [['Dobles','twoMade','twoAtt'],['Triples','threeMade','threeAtt'],['Tiros libres','ftMade','ftAtt']]){
     const m=formNumber(made),a=formNumber(attempts);
@@ -468,7 +644,7 @@ $('gameForm').addEventListener('submit',event=>{
     points:formNumber('pointsInput'),rebounds:formNumber('reboundsInput'),assists:formNumber('assistsInput'),
     steals:formNumber('stealsInput'),blocks:formNumber('blocksInput'),turnovers:formNumber('turnoversInput'),
     twoMade:formNumber('twoMade'),twoAtt:formNumber('twoAtt'),threeMade:formNumber('threeMade'),threeAtt:formNumber('threeAtt'),
-    ftMade:formNumber('ftMade'),ftAtt:formNumber('ftAtt'),shotTracked,notes:$('gameNotes').value.trim()
+    ftMade:formNumber('ftMade'),ftAtt:formNumber('ftAtt'),shotTracked,shots:shotDraft.map(normalizeShot),notes:$('gameNotes').value.trim()
   };
   if(!data.opponent||!data.date||!data.season){toast('Completa rival, fecha y temporada.');return;}
   const index=games.findIndex(g=>g.id===data.id);
@@ -477,7 +653,7 @@ $('gameForm').addEventListener('submit',event=>{
 });
 function editGame(id){
   const g=games.find(item=>item.id===id);if(!g)return;
-  editingGameId=id;
+  editingGameId=id;shotDraft=(g.shots||[]).map(normalizeShot);shotResultMade=true;
   const values={opponent:g.opponent,gameDate:g.date,seasonInput:g.season,minutesInput:g.minutes||'',teamScore:g.teamScore,opponentScore:g.opponentScore,pointsInput:g.points,reboundsInput:g.rebounds,assistsInput:g.assists,stealsInput:g.steals,blocksInput:g.blocks,turnoversInput:g.turnovers,twoMade:g.shotTracked?g.twoMade:'',twoAtt:g.shotTracked?g.twoAtt:'',threeMade:g.shotTracked?g.threeMade:'',threeAtt:g.shotTracked?g.threeAtt:'',ftMade:g.shotTracked?g.ftMade:'',ftAtt:g.shotTracked?g.ftAtt:'',gameNotes:g.notes};
   Object.entries(values).forEach(([id,value])=>$(id).value=value??'');
   $('gameFormTitle').textContent='Editar partido';$('saveGameBtn').textContent='Guardar cambios';$('cancelEditBtn').hidden=false;
@@ -576,6 +752,7 @@ function renderAnalysis(){
   $('ftPct').textContent=`${percent(ft.made,ft.attempts)}${ft.attempts?` · ${ft.made}/${ft.attempts}`:''}`;
   $('allFgPct').textContent=`${percent(fg.made,fg.attempts)}${fg.attempts?` · ${fg.made}/${fg.attempts}`:''}`;
   $('avgSteals').textContent=average(list,'steals');$('avgBlocks').textContent=average(list,'blocks');$('avgTurnoversCard').textContent=average(list,'turnovers');$('totalGames').textContent=count;
+  renderAnalysisShotMap(list);
 }
 
 /* BACKUPS AND CONFIRMATION */
