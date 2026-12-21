@@ -1,0 +1,19 @@
+
+{
+  "name": "BJ Hub Basketball",
+  "short_name": "BJ Hub",
+  "description": "Tu centro de baloncesto y organización semanal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d0b",
+  "theme_color": "#090d0b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
