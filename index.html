@@ -142,6 +142,19 @@
     .coach-insight strong{display:block;font-size:13px;margin-bottom:5px}
     .coach-insight p{font-size:11px;color:var(--muted);line-height:1.6}
     .coach-focus{margin-top:14px}
+
+    .coach-chat{margin-top:16px}
+    .coach-chat-log{display:flex;flex-direction:column;gap:9px;max-height:310px;overflow:auto;padding:2px 2px 12px;scroll-behavior:smooth}
+    .coach-chat-bubble{max-width:92%;padding:11px 12px;border:1px solid var(--border);border-radius:13px;font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+    .coach-chat-bubble.assistant{align-self:flex-start;background:#0d140f;color:var(--text);border-top-left-radius:5px}
+    .coach-chat-bubble.user{align-self:flex-end;background:rgba(183,255,90,.1);border-color:#526b37;color:var(--text);border-top-right-radius:5px}
+    .coach-chat-label{font-size:8px;letter-spacing:1px;font-weight:900;color:var(--green);display:block;margin-bottom:4px}
+    .coach-quick-prompts{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+    .coach-quick-prompts button{flex:0 0 auto;min-height:36px;padding:7px 10px;border:1px solid var(--border);border-radius:999px;background:var(--panel2);color:var(--muted);font-size:10px;font-weight:750}
+    .coach-chat-form{display:flex;gap:8px;align-items:center;margin-top:8px}
+    .coach-chat-form input{flex:1;min-width:0}
+    .coach-chat-form button{min-width:46px;min-height:46px;padding:0 12px}
+    .coach-chat-foot{font-size:9px;color:var(--muted);line-height:1.5;margin-top:9px}
     .profile-card{overflow:hidden;padding:0}
     .profile-card-top{padding:18px;background:linear-gradient(120deg,#203622,#111a14 70%,#1b281b);border-bottom:1px solid var(--border)}
     .profile-identity{display:flex;align-items:center;gap:13px}
@@ -477,7 +490,26 @@
         <div id="coachInsights" aria-live="polite"><div class="empty">Cuando registres partidos, aparecerán aquí tus conclusiones.</div></div>
         <button class="secondary" type="button" style="width:100%;margin-top:12px" onclick="renderCoach();toast('Análisis actualizado')">Actualizar análisis</button>
       </div>
-      <p class="form-hint" style="margin-top:12px">Coach v1: análisis automático basado en tus registros. No se envían tus datos a ningún servicio externo y todavía no hay un modelo de IA conversacional conectado. Utilízalo como orientación, no como sustituto de tu entrenador.</p>
+
+      <div class="section-head"><h2>Pregunta a BJ Coach</h2><small>Asistente local</small></div>
+      <div class="card coach-chat">
+        <div class="coach-chat-log" id="coachChatLog" role="log" aria-live="polite" aria-relevant="additions">
+          <div class="coach-chat-bubble assistant"><span class="coach-chat-label">BJ COACH</span>¡Buenas! Puedo ayudarte a leer tus estadísticas. Pregúntame por tus puntos, rebotes, asistencias, tiro, defensa o últimos partidos.</div>
+        </div>
+        <div class="coach-quick-prompts">
+          <button type="button" onclick="sendCoachQuestion('¿Cómo voy en anotación?')">Mi anotación</button>
+          <button type="button" onclick="sendCoachQuestion('Analiza mis últimos partidos')">Últimos partidos</button>
+          <button type="button" onclick="sendCoachQuestion('¿Qué puedo trabajar?')">Qué trabajar</button>
+          <button type="button" onclick="sendCoachQuestion('¿Cómo está mi tiro?')">Mi tiro</button>
+        </div>
+        <form class="coach-chat-form" id="coachChatForm">
+          <input id="coachQuestion" maxlength="240" placeholder="Pregunta sobre tus estadísticas..." aria-label="Pregunta a BJ Coach" autocomplete="off" required>
+          <button class="primary" type="submit" aria-label="Enviar pregunta">↑</button>
+        </form>
+        <div class="coach-chat-foot">Tus preguntas se procesan en este dispositivo y no se guardan en el historial.</div>
+        <button class="ghost small-btn" type="button" style="margin-top:10px" onclick="clearCoachChat()">Limpiar conversación</button>
+      </div>
+      <p class="form-hint" style="margin-top:12px">BJ Coach Lite analiza tus registros con reglas estadísticas locales. No es un modelo de IA generativa ni sustituye el criterio de tu entrenador.</p>
     </section>
 
     <section class="page" id="profile">
@@ -1104,6 +1136,108 @@ function renderCoach(){
   $('coachSummary').textContent=list.length?'El análisis utiliza '+list.length+' partidos registrados. Cambia el área para revisar distintos aspectos de tu rendimiento.':'Registra partidos para descubrir tendencias de tu rendimiento.';
   $('coachInsights').innerHTML=coachInsightSet(list,$('coachFocus')?.value||'general');
 }
+
+
+/* BJ COACH LITE · ASISTENTE ESTADÍSTICO LOCAL */
+function normalizeCoachQuestion(text){
+  return String(text||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+}
+function coachLastThreeSummary(list){
+  const ordered=[...list].sort((a,b)=>a.date.localeCompare(b.date));
+  if(!ordered.length)return 'Todavía no hay partidos registrados.';
+  const recent=ordered.slice(-3);
+  const title=recent.map(g=>g.opponent+' ('+g.points+' pts)').join(', ');
+  let text='Tus últimos '+recent.length+' partidos: '+title+'. Media de anotación: '+average(recent,'points')+' puntos.';
+  if(ordered.length>=6){
+    const previous=ordered.slice(-6,-3),diff=Number(average(recent,'points'))-Number(average(previous,'points'));
+    text+=' En los 3 anteriores promediabas '+average(previous,'points')+'. La diferencia es '+(diff>0?'+':'')+diff.toFixed(1)+' puntos por partido.';
+  }else{
+    text+=' Necesitamos al menos 6 partidos para comparar los últimos 3 con los 3 anteriores.';
+  }
+  return text;
+}
+function coachAnswerFor(question,list){
+  const q=normalizeCoachQuestion(question);
+  if(!list.length)return 'Todavía no tengo partidos de la temporada seleccionada. Registra algún partido en Basket y podré analizar tus estadísticas.';
+  const count=list.length;
+  const avgPts=average(list,'points'),avgReb=average(list,'rebounds'),avgAst=average(list,'assists');
+  const top=(key)=>Math.max(...list.map(game=>number(game[key])));
+  if(/ultimo|ultimos|reciente|tendencia|compar|evolucion|racha/.test(q)){
+    return coachLastThreeSummary(list);
+  }
+  if(/tiro|triple|doble|lanzamiento|porcentaje|canasta|acierto/.test(q)){
+    const tracked=list.filter(game=>game.shotTracked);
+    const totals={twoMade:0,twoAtt:0,threeMade:0,threeAtt:0,ftMade:0,ftAtt:0};
+    tracked.forEach(game=>Object.keys(totals).forEach(key=>totals[key]+=number(game[key])));
+    const attempts=totals.twoAtt+totals.threeAtt+totals.ftAtt;
+    if(!attempts)return 'Aún no tengo datos suficientes de tiro. Registra los lanzamientos convertidos e intentados o utiliza el Shot Tracker en tus próximos partidos.';
+    const parts=[];
+    if(totals.twoAtt)parts.push('dobles: '+percent(totals.twoMade,totals.twoAtt));
+    if(totals.threeAtt)parts.push('triples: '+percent(totals.threeMade,totals.threeAtt));
+    if(totals.ftAtt)parts.push('tiros libres: '+percent(totals.ftMade,totals.ftAtt));
+    const mapped=tracked.flatMap(game=>Array.isArray(game.shots)?game.shots:[]);
+    const mappedInfo=mapped.length?' En el mapa hay '+mapped.length+' tiros registrados ('+percent(mapped.filter(shot=>shot.made).length,mapped.length)+' de acierto).':' El mapa de tiro todavía no tiene registros.';
+    return 'En '+tracked.length+' partidos con datos de lanzamiento: '+parts.join('; ')+'.'+mappedInfo+' Son tus datos registrados, no una valoración comparada con otros jugadores.';
+  }
+  if(/rebote|rebotes/.test(q)){
+    return 'Promedias '+avgReb+' rebotes por partido en '+count+' encuentros. Tu máximo registrado en un partido es '+top('rebounds')+'. BJ Hub aún no separa rebotes ofensivos y defensivos, así que no puedo distinguirlos.';
+  }
+  if(/asistencia|asistencias|pase|crear juego/.test(q)){
+    return 'Promedias '+avgAst+' asistencias por partido y tu máximo registrado es '+top('assists')+'. Para interpretar mejor ese dato conviene revisarlo junto con los minutos y las pérdidas.';
+  }
+  if(/robo|robos|tapon|tapones|defensa|defender/.test(q)){
+    return 'En tus registros promedias '+average(list,'steals')+' robos y '+average(list,'blocks')+' tapones por partido. Son dos indicadores parciales: no miden por sí solos la defensa, la colocación ni las ayudas.';
+  }
+  if(/perdida|perdidas|decision|decisiones|balon/.test(q)){
+    return 'Promedias '+average(list,'turnovers')+' pérdidas por partido y '+avgAst+' asistencias. Estos números ayudan a revisar tus decisiones, pero no explican por sí solos el contexto de cada jugada.';
+  }
+  if(/punto|puntos|anot|scor/.test(q)){
+    const best=[...list].sort((a,b)=>number(b.points)-number(a.points))[0];
+    return 'En '+count+' partidos promedias '+avgPts+' puntos. Tu mejor anotación registrada es '+number(best.points)+' puntos contra '+best.opponent+' ('+best.date+'). '+coachLastThreeSummary(list);
+  }
+  if(/minuto|minutos|tiempo de juego/.test(q)){
+    const withMinutes=list.filter(game=>number(game.minutes)>0);
+    if(!withMinutes.length)return 'Aún no has registrado minutos de juego. Añade ese dato al guardar partidos y podré calcular tu media.';
+    return 'En los '+withMinutes.length+' partidos con minutos registrados promedias '+average(withMinutes,'minutes')+' minutos. Hay '+(count-withMinutes.length)+' partidos sin ese dato.';
+  }
+  if(/mejor|trabajar|entrenar|consejo|consejos|deberia|debería|progresar/.test(q)){
+    const tracked=list.filter(game=>game.shotTracked);
+    const answers=[
+      'Como primer paso, revisa tus últimos tres partidos y compáralos con los tres anteriores. Busca una tendencia, no una conclusión por un solo encuentro.',
+      'Si quieres trabajar el tiro, registra intentos y aciertos por tipo y zona. Sin esos datos no sería serio decirte qué lanzamiento necesitas mejorar.',
+      'Para entender mejor tu impacto, registra también minutos, rebotes, asistencias, pérdidas y marcador. Cuantos más datos completos haya, menos tendremos que adivinar.'
+    ];
+    if(tracked.length)answers.push('Ya tienes datos de tiro en '+tracked.length+' partidos. Revisa el porcentaje y el volumen de intentos por zona antes de elegir un objetivo.');
+    return answers.join(' ')+' Coméntalo también con tu entrenador, que puede valorar cosas del juego que las estadísticas no recogen.';
+  }
+  if(/partido|partidos|temporada|cuantos|cuantos/.test(q)){
+    return 'Tienes '+count+' partidos en el filtro actual. Tus medias son '+avgPts+' puntos, '+avgReb+' rebotes y '+avgAst+' asistencias por partido. '+coachLastThreeSummary(list);
+  }
+  return 'Puedo responder preguntas sobre tus puntos, rebotes, asistencias, tiro, defensa, pérdidas, minutos y últimos partidos. Prueba, por ejemplo: «¿Cómo voy en anotación?» o «Analiza mis últimos partidos».';
+}
+function appendCoachChat(role,text){
+  const log=$('coachChatLog'),bubble=document.createElement('div'),label=document.createElement('span');
+  bubble.className='coach-chat-bubble '+(role==='user'?'user':'assistant');
+  label.className='coach-chat-label';label.textContent=role==='user'?'TÚ':'BJ COACH';
+  bubble.appendChild(label);bubble.appendChild(document.createTextNode(String(text||'')));
+  log.appendChild(bubble);log.scrollTop=log.scrollHeight;
+  while(log.children.length>21)log.removeChild(log.children[1]);
+}
+function sendCoachQuestion(question){
+  const value=String(question||'').trim();
+  if(!value)return;
+  appendCoachChat('user',value);
+  const answer=coachAnswerFor(value,selectedGames());
+  appendCoachChat('assistant',answer);
+  $('coachQuestion').value='';
+}
+function clearCoachChat(){
+  const log=$('coachChatLog');log.innerHTML='';
+  appendCoachChat('assistant','Conversación limpia. Pregúntame por tus puntos, rebotes, asistencias, tiro, defensa o últimos partidos.');
+}
+$('coachChatForm').addEventListener('submit',event=>{
+  event.preventDefault();sendCoachQuestion($('coachQuestion').value);
+});
 
 /* SCOUT PROFILE · FICHA DEPORTIVA PRIVADA */
 function profileGames(){return games.filter(game=>game.season===profile.season).sort((a,b)=>a.date.localeCompare(b.date));}
