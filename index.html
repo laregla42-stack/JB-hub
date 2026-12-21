@@ -129,6 +129,36 @@
     .modal-actions{display:flex;gap:8px}.modal-actions>*{flex:1}
     .muted{color:var(--muted)}
 
+    .report-backdrop{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#000b;backdrop-filter:blur(8px)}
+    .report-panel{width:min(620px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:20px;box-shadow:0 24px 80px #0009}
+    .report-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .report-top h2{font-size:23px;margin:6px 0 4px;letter-spacing:-.7px;overflow-wrap:anywhere}
+    .report-close{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);color:var(--text);font-size:19px}
+    .report-score{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0;padding:17px;border-radius:16px;background:linear-gradient(120deg,#1d3020,#111815);border:1px solid #344b32}
+    .report-score strong{font-size:32px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+    .report-score span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+    .report-result{display:inline-flex;padding:5px 9px;border-radius:7px;background:var(--panel2);font-size:10px;font-weight:900;color:var(--muted)}
+    .report-result.win{color:var(--green)}.report-result.loss{color:var(--red)}.report-result.draw{color:var(--blue)}
+    .report-section{margin-top:19px}
+    .report-section h3{margin-bottom:10px;font-size:12px;letter-spacing:.7px;text-transform:uppercase}
+    .report-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .report-stat{padding:12px 10px;border:1px solid var(--border);border-radius:12px;background:#0d140f;min-width:0}
+    .report-stat strong{display:block;font-size:21px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+    .report-stat span{display:block;margin-top:3px;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+    .report-lines{border:1px solid var(--border);border-radius:13px;padding:0 12px}
+    .report-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:11px}
+    .report-line:last-child{border-bottom:0}
+    .report-line span{color:var(--muted)}
+    .report-line strong{text-align:right;font-variant-numeric:tabular-nums}
+    .report-note{padding:12px;border-radius:12px;background:#0d140f;border:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.55}
+    .report-map{position:relative;width:min(100%,340px);aspect-ratio:320/280;margin:10px auto;border:1px solid #526653;border-radius:12px;overflow:hidden;background:#17291d}
+    .report-map svg{position:absolute;inset:0;width:100%;height:100%}
+    .report-markers{position:absolute;inset:0;pointer-events:none}
+    .report-actions{display:flex;gap:8px;margin-top:20px}
+    .report-actions button{flex:1}
+    .report-trigger{min-width:36px;min-height:36px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);color:var(--green);font-size:14px}
+    @media(max-width:480px){.report-panel{padding:16px;border-radius:19px}.report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.report-score strong{font-size:27px}.report-actions{flex-direction:column}}
+
     .shot-map-panel{margin:12px 0 16px;padding:14px;background:#0d140f;border:1px solid var(--border);border-radius:15px}
     .shot-map-intro{font-size:11px;color:var(--muted);line-height:1.55}
     .shot-controls{display:flex;gap:8px;margin:12px 0}
@@ -388,6 +418,24 @@
     <h2 id="modalTitle">Confirmar acción</h2><p id="modalMessage"></p>
     <div class="modal-actions"><button class="secondary" id="modalCancel" type="button">Cancelar</button><button class="danger-btn" id="modalConfirm" type="button">Confirmar</button></div>
   </div>
+</div>
+
+<div class="report-backdrop" id="reportBackdrop" role="presentation">
+  <section class="report-panel" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <div class="report-top">
+      <div>
+        <div class="eyebrow">BJ HUB · MATCH REPORT</div>
+        <h2 id="reportTitle">Informe del partido</h2>
+        <p class="sub" id="reportMeta"></p>
+      </div>
+      <button class="report-close" type="button" onclick="closeMatchReport()" aria-label="Cerrar informe">×</button>
+    </div>
+    <div id="reportContent"></div>
+    <div class="report-actions">
+      <button class="secondary" type="button" onclick="copyMatchReport()">Copiar informe</button>
+      <button class="primary" type="button" onclick="downloadMatchReport()">Descargar informe</button>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -670,9 +718,118 @@ function renderGames(){
   $('historyCount').textContent=`${games.length} partidos`;
   $('allGames').innerHTML=sorted.length?sorted.map(g=>{
     const outcome=gameOutcome(g),score=g.teamScore!==''&&g.opponentScore!==''?`${g.teamScore}–${g.opponentScore}`:g.teamScore!==''?String(g.teamScore):'—';
-    return `<div class="game-row"><div class="game-info"><strong>${safe(g.opponent)}</strong><small>${safe(g.date)} · ${safe(g.season)} · ${g.points} pts / ${g.rebounds} reb / ${g.assists} ast</small>${outcome?`<span class="tag ${outcome==='W'?'win':outcome==='L'?'loss':'draw'}" style="margin-top:6px">${outcome==='W'?'Victoria':outcome==='L'?'Derrota':'Empate'}</span>`:''}</div><div class="game-result"><strong>${safe(score)}</strong><small>MARCADOR</small></div><div class="row-actions"><button class="icon-button" type="button" title="Editar partido" aria-label="Editar partido contra ${safe(g.opponent)}" onclick="editGame('${g.id}')">✎</button><button class="icon-button" type="button" title="Eliminar partido" aria-label="Eliminar partido contra ${safe(g.opponent)}" onclick="deleteGame('${g.id}')">×</button></div></div>`;
+    return `<div class="game-row"><div class="game-info"><strong>${safe(g.opponent)}</strong><small>${safe(g.date)} · ${safe(g.season)} · ${g.points} pts / ${g.rebounds} reb / ${g.assists} ast</small>${outcome?`<span class="tag ${outcome==='W'?'win':outcome==='L'?'loss':'draw'}" style="margin-top:6px">${outcome==='W'?'Victoria':outcome==='L'?'Derrota':'Empate'}</span>`:''}</div><div class="game-result"><strong>${safe(score)}</strong><small>MARCADOR</small></div><div class="row-actions"><button class="report-trigger" type="button" title="Ver informe" aria-label="Ver informe contra ${safe(g.opponent)}" onclick="openMatchReport('${g.id}')">▤</button><button class="icon-button" type="button" title="Editar partido" aria-label="Editar partido contra ${safe(g.opponent)}" onclick="editGame('${g.id}')">✎</button><button class="icon-button" type="button" title="Eliminar partido" aria-label="Eliminar partido contra ${safe(g.opponent)}" onclick="deleteGame('${g.id}')">×</button></div></div>`;
   }).join(''):'<div class="empty">Todavía no hay partidos. El primero que registres aparecerá aquí.</div>';
 }
+
+
+let activeReportText='';
+function reportShotLine(game,madeKey,attemptKey){
+  if(!game.shotTracked||!number(game[attemptKey]))return 'Sin datos';
+  return percent(number(game[madeKey]),number(game[attemptKey]))+' · '+number(game[madeKey])+' / '+number(game[attemptKey]);
+}
+function reportCompareLine(game,previous,key,label){
+  const current=number(game[key]);
+  if(!previous.length)return '<div class="report-line"><span>'+safe(label)+'</span><strong>Sin partidos anteriores</strong></div>';
+  const avg=Number(average(previous,key)),difference=current-avg;
+  const delta=difference>0.04?'+'+difference.toFixed(1):difference<-0.04?difference.toFixed(1):'igual';
+  const position=difference>0.04?'Por encima':difference<-0.04?'Por debajo':'En tu media';
+  return '<div class="report-line"><span>'+safe(label)+' · media '+avg.toFixed(1)+'</span><strong>'+current.toFixed(1)+' · '+position+' ('+delta+')</strong></div>';
+}
+function buildMatchReportText(game,previous){
+  const outcome=gameOutcome(game);
+  const score=game.teamScore!==''&&game.opponentScore!==''?game.teamScore+'-'+game.opponentScore:'Marcador no registrado';
+  const result=outcome?(outcome==='W'?' · Victoria':outcome==='L'?' · Derrota':' · Empate'):'';
+  const lines=[
+    'BJ HUB · INFORME DE PARTIDO',
+    'Rival: '+game.opponent,
+    'Fecha: '+game.date+' · Temporada: '+game.season,
+    'Marcador: '+score+result,
+    '',
+    'ESTADÍSTICAS',
+    'Puntos: '+number(game.points)+' · Rebotes: '+number(game.rebounds)+' · Asistencias: '+number(game.assists),
+    'Robos: '+number(game.steals)+' · Tapones: '+number(game.blocks)+' · Pérdidas: '+number(game.turnovers),
+    game.minutes?'Minutos: '+number(game.minutes):'',
+    '',
+    'TIRO',
+    '2 puntos: '+reportShotLine(game,'twoMade','twoAtt'),
+    '3 puntos: '+reportShotLine(game,'threeMade','threeAtt'),
+    'Tiros libres: '+reportShotLine(game,'ftMade','ftAtt'),
+    game.shots&&game.shots.length?'Mapa de tiro: '+game.shots.length+' lanzamientos registrados.':'Mapa de tiro: sin lanzamientos registrados.',
+    '',
+    previous.length?'Comparación: '+previous.length+' partidos anteriores de la temporada.':'Comparación: no hay partidos anteriores de esta temporada.',
+    game.notes?'Notas: '+game.notes:''
+  ];
+  return lines.filter(Boolean).join('\n');
+}
+function openMatchReport(id){
+  const game=games.find(item=>item.id===id);
+  if(!game)return;
+  const outcome=gameOutcome(game),hasScore=game.teamScore!==''&&game.opponentScore!=='';
+  const previous=games.filter(item=>item.id!==game.id&&item.season===game.season&&item.date<game.date);
+  const score=hasScore?game.teamScore+'–'+game.opponentScore:'Marcador no registrado';
+  const resultLabel=outcome==='W'?'Victoria':outcome==='L'?'Derrota':outcome==='D'?'Empate':'Resultado sin registrar';
+  const resultClass=outcome==='W'?'win':outcome==='L'?'loss':outcome==='D'?'draw':'';
+  const shots=Array.isArray(game.shots)?game.shots:[];
+  const made=shots.filter(shot=>shot.made).length;
+  const dateLabel=dateText(game.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('reportTitle').textContent='vs. '+game.opponent;
+  $('reportMeta').textContent=dateLabel+' · Temporada '+game.season;
+  const comparison=previous.length?[
+    reportCompareLine(game,previous,'points','Puntos'),
+    reportCompareLine(game,previous,'rebounds','Rebotes'),
+    reportCompareLine(game,previous,'assists','Asistencias')
+  ].join(''):'<div class="report-note">Todavía no hay partidos anteriores de esta temporada para comparar. Cuando registres más partidos aparecerá aquí tu evolución.</div>';
+  const fgMade=number(game.twoMade)+number(game.threeMade);
+  const fgAttempts=number(game.twoAtt)+number(game.threeAtt);
+  const shooting=game.shotTracked?[
+    ['2 puntos',reportShotLine(game,'twoMade','twoAtt')],
+    ['3 puntos',reportShotLine(game,'threeMade','threeAtt')],
+    ['Tiros libres',reportShotLine(game,'ftMade','ftAtt')],
+    ['Tiro de campo',fgAttempts?percent(fgMade,fgAttempts)+' · '+fgMade+' / '+fgAttempts:'Sin datos']
+  ].map(row=>'<div class="report-line"><span>'+row[0]+'</span><strong>'+safe(row[1])+'</strong></div>').join(''):'<div class="report-note">No se registraron estadísticas de tiro para este partido.</div>';
+  const courtSvg='<svg viewBox="0 0 320 280" aria-hidden="true"><rect x="7" y="7" width="306" height="266" rx="8" fill="#17291d" stroke="#82927f" stroke-width="2"/><rect x="108" y="7" width="104" height="105" fill="#203728" stroke="#82927f" stroke-width="2"/><path d="M108 112 A52 52 0 0 0 212 112" fill="none" stroke="#82927f" stroke-width="2"/><path d="M22 88 Q160 292 298 88" fill="none" stroke="#b7c4b2" stroke-width="2.5"/><path d="M22 88 L22 7 M298 88 L298 7" fill="none" stroke="#82927f" stroke-width="2"/><rect x="144" y="16" width="32" height="4" rx="2" fill="#e9eee5"/><circle cx="160" cy="31" r="10" fill="none" stroke="#ffb65c" stroke-width="3"/><path d="M145 31 H175" stroke="#ffb65c" stroke-width="1.5"/><path d="M7 7 H313" stroke="#82927f" stroke-width="2"/></svg>';
+  const mapSection=shots.length?'<div class="report-section"><h3>Mapa de tiro</h3><div class="report-map">'+courtSvg+'<div class="report-markers">'+shotMarkersHTML(shots)+'</div></div><div class="shot-map-meta"><strong>'+shots.length+' lanzamientos</strong><span>'+percent(made,shots.length)+' de acierto</span></div><div class="shot-zone-grid">'+shotZoneSummaryHTML(shots)+'</div></div>':'<div class="report-section"><h3>Mapa de tiro</h3><div class="report-note">No hay lanzamientos registrados en el mapa de este partido.</div></div>';
+  $('reportContent').innerHTML=
+    '<div class="report-score"><div style="text-align:center"><span>MARCADOR</span><strong style="display:block">'+safe(score)+'</strong></div><div style="text-align:center"><span>RESULTADO</span><div style="margin-top:8px"><span class="report-result '+resultClass+'">'+resultLabel+'</span></div></div></div>'+
+    '<div class="report-section"><h3>Tu actuación</h3><div class="report-stats">'+
+      '<div class="report-stat"><strong>'+number(game.points)+'</strong><span>Puntos</span></div>'+
+      '<div class="report-stat"><strong>'+number(game.rebounds)+'</strong><span>Rebotes</span></div>'+
+      '<div class="report-stat"><strong>'+number(game.assists)+'</strong><span>Asistencias</span></div>'+
+      '<div class="report-stat"><strong>'+(number(game.minutes)||'—')+'</strong><span>Minutos</span></div>'+
+    '</div></div>'+
+    '<div class="report-section"><h3>Estadísticas adicionales</h3><div class="report-lines">'+
+      '<div class="report-line"><span>Robos</span><strong>'+number(game.steals)+'</strong></div>'+
+      '<div class="report-line"><span>Tapones</span><strong>'+number(game.blocks)+'</strong></div>'+
+      '<div class="report-line"><span>Pérdidas</span><strong>'+number(game.turnovers)+'</strong></div>'+
+    '</div></div>'+
+    '<div class="report-section"><h3>Porcentajes de tiro</h3><div class="report-lines">'+shooting+'</div></div>'+
+    mapSection+
+    '<div class="report-section"><h3>Comparación con tu temporada</h3><div class="report-lines">'+comparison+'</div></div>'+
+    (game.notes?'<div class="report-section"><h3>Tus notas</h3><div class="report-note">'+safe(game.notes)+'</div></div>':'');
+  activeReportText=buildMatchReportText(game,previous);
+  $('reportBackdrop').style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeMatchReport(){
+  $('reportBackdrop').style.display='none';
+  document.body.style.overflow='';
+}
+async function copyMatchReport(){
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(activeReportText);toast('Informe copiado');return;}
+    const field=document.createElement('textarea');field.value=activeReportText;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+    const copied=document.execCommand('copy');field.remove();toast(copied?'Informe copiado':'No se pudo copiar el informe');
+  }catch{toast('No se pudo copiar el informe');}
+}
+function downloadMatchReport(){
+  const blob=new Blob([activeReportText],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='bj-hub-match-report.txt';document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Informe descargado');
+}
+$('reportBackdrop').addEventListener('click',event=>{if(event.target===$('reportBackdrop'))closeMatchReport();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('reportBackdrop').style.display==='flex')closeMatchReport();});
 
 /* WEEKLY AGENDA */
 function changeWeek(amount){
