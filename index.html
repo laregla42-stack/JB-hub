@@ -129,25 +129,45 @@
     .modal-actions{display:flex;gap:8px}.modal-actions>*{flex:1}
     .muted{color:var(--muted)}
 
-    .scout-card{margin-top:18px}
-    .scout-search-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
-    .scout-search-grid .wide{grid-column:1/-1}
-    .scout-status{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--border);background:#0d140f;border-radius:14px;margin-top:14px}
-    .scout-status-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:11px;background:var(--panel2);color:var(--green);font-size:17px;font-weight:900}
-    .scout-status-copy{flex:1;min-width:0}
-    .scout-status-copy strong{display:block;font-size:12px;margin:1px 0 5px}
-    .scout-status-copy p{font-size:11px;color:var(--muted);line-height:1.55}
-    .scout-status[data-state="external"] .scout-status-icon{color:var(--blue)}
-    .scout-status[data-state="waiting"] .scout-status-icon{color:var(--orange)}
-    .scout-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}
-    .scout-source{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
-    .scout-source:last-child{border-bottom:0}
-    .scout-source strong{display:block;font-size:12px}
-    .scout-source small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-    .scout-link{color:var(--green);text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap}
-    .scout-link:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-    .scout-query-preview{padding:10px 12px;background:var(--panel2);border-radius:10px;color:var(--muted);font-size:10px;line-height:1.5;overflow-wrap:anywhere;margin-top:12px}
-    @media(max-width:680px){.scout-search-grid{grid-template-columns:1fr}.scout-search-grid .wide{grid-column:auto}.nav-btn{min-width:44px;font-size:8px}.nav-btn .ico{font-size:17px}}
+
+    .nav-btn{min-width:0}
+    .coach-hero{margin-top:18px;background:linear-gradient(120deg,#203622,#111a14 70%,#1b281b);border:1px solid #344b32;border-radius:20px;padding:18px}
+    .coach-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+    .coach-metric{padding:11px 9px;border:1px solid var(--border);border-radius:12px;background:#0d140f;min-width:0}
+    .coach-metric strong{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+    .coach-metric span{display:block;margin-top:4px;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+    .coach-insight{padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--panel);margin-bottom:9px}
+    .coach-insight:last-child{margin-bottom:0}
+    .coach-insight .tag{margin-bottom:8px}
+    .coach-insight strong{display:block;font-size:13px;margin-bottom:5px}
+    .coach-insight p{font-size:11px;color:var(--muted);line-height:1.6}
+    .coach-focus{margin-top:14px}
+    .profile-card{overflow:hidden;padding:0}
+    .profile-card-top{padding:18px;background:linear-gradient(120deg,#203622,#111a14 70%,#1b281b);border-bottom:1px solid var(--border)}
+    .profile-identity{display:flex;align-items:center;gap:13px}
+    .profile-monogram{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--green);color:#10170c;font-size:20px;font-weight:950;flex:0 0 54px}
+    .profile-identity h2{font-size:20px;letter-spacing:-.6px;overflow-wrap:anywhere}
+    .profile-identity p{font-size:11px;color:#bdc9bd;margin-top:4px}
+    .profile-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+    .profile-tag{border:1px solid #526653;border-radius:7px;padding:5px 8px;font-size:9px;color:#d9e3d6}
+    .profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:12px 8px}
+    .profile-stat{text-align:center;padding:7px 3px;border-right:1px solid var(--border);min-width:0}
+    .profile-stat:last-child{border:0}
+    .profile-stat strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+    .profile-stat span{display:block;margin-top:4px;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+    .profile-card-foot{padding:12px 16px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);line-height:1.5}
+    .profile-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 11px}
+    .profile-form-grid .wide{grid-column:1/-1}
+    .privacy-note{padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:#0d140f;color:var(--muted);font-size:10px;line-height:1.55}
+    @media(max-width:680px){
+      .nav-inner{gap:1px}
+      .nav-btn{flex:1;min-width:0;font-size:8px;white-space:nowrap}
+      .nav-btn .ico{font-size:16px}
+      .coach-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .profile-form-grid{grid-template-columns:1fr}
+      .profile-form-grid .wide{grid-column:auto}
+    }
+    @media(max-width:360px){.nav-btn{font-size:7px}.nav-btn .ico{font-size:15px}.profile-stats{padding-left:3px;padding-right:3px}.profile-stat strong{font-size:17px}}
 
     .report-backdrop{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#000b;backdrop-filter:blur(8px)}
     .report-panel{width:min(620px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:20px;box-shadow:0 24px 80px #0009}
@@ -422,78 +442,90 @@
       </div>
     </section>
 
-    <section class="page" id="scout">
-      <div class="eyebrow">TEAM SCOUT · FCBQ</div>
-      <h1 class="page-title">Busca un equipo.</h1>
-      <p class="sub">Localiza información pública de competiciones de la Federació Catalana de Basquetbol.</p>
 
-      <div class="card scout-card">
-        <h2>Datos de búsqueda</h2>
-        <p class="form-hint" style="margin-top:5px">Indica la temporada, categoría y nombre del equipo.</p>
-        <form id="scoutForm">
-          <div class="scout-search-grid">
-            <div class="field">
-              <label for="scoutSeason">Temporada</label>
-              <select id="scoutSeason" required>
-                <option value="2026/27">2026/27</option>
-                <option value="2025/26">2025/26</option>
-                <option value="2024/25">2024/25</option>
-                <option value="2023/24">2023/24</option>
-                <option value="2022/23">2022/23</option>
-                <option value="2021/22">2021/22</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="scoutCategory">Categoría</label>
-              <select id="scoutCategory" required>
-                <option value="Premini">Premini</option>
-                <option value="Mini">Mini</option>
-                <option value="Preinfantil">Preinfantil</option>
-                <option value="Infantil">Infantil</option>
-                <option value="Cadet">Cadet</option>
-                <option value="Júnior">Júnior</option>
-                <option value="Sots-21">Sots-21</option>
-                <option value="Sènior">Sènior</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="scoutGender">Modalidad</label>
-              <select id="scoutGender">
-                <option value="">Masculina o femenina</option>
-                <option value="Masculí">Masculina</option>
-                <option value="Femení">Femenina</option>
-                <option value="Mixt">Mixta</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="scoutTeam">Equipo</label>
-              <input id="scoutTeam" maxlength="80" placeholder="Ej. Joventut Les Corts" required autocomplete="off">
-            </div>
+    <section class="page" id="coach">
+      <div class="eyebrow">BJ INTELLIGENCE</div>
+      <h1 class="page-title">AI Basket Coach.</h1>
+      <p class="sub">Lee tus estadísticas y encuentra tendencias en tu juego.</p>
+      <div class="toolbar">
+        <div><h2>Informe de rendimiento</h2><p class="sub" style="font-size:10px;margin-top:3px">Basado en tus partidos guardados</p></div>
+        <select id="coachSeasonFilter" aria-label="Temporada del Coach" onchange="setSeasonFilter(this.value)"><option value="all">Todas</option></select>
+      </div>
+      <div class="coach-hero">
+        <div class="eyebrow">PLAYER CHECK-IN</div>
+        <h2 id="coachHeadline" style="font-size:21px;margin:8px 0">Tu análisis empieza aquí.</h2>
+        <p id="coachSummary" class="sub" style="color:#c4d0c2">Registra partidos para descubrir tendencias de tu rendimiento.</p>
+        <div class="coach-metrics">
+          <div class="coach-metric"><strong id="coachPpg">—</strong><span>Pts / partido</span></div>
+          <div class="coach-metric"><strong id="coachRpg">—</strong><span>Reb / partido</span></div>
+          <div class="coach-metric"><strong id="coachApg">—</strong><span>Ast / partido</span></div>
+          <div class="coach-metric"><strong id="coachGames">0</strong><span>Partidos</span></div>
+        </div>
+      </div>
+      <div class="section-head"><h2>En qué quieres centrarte</h2><small id="coachDataLabel">Datos registrados</small></div>
+      <div class="card coach-focus">
+        <div class="field" style="margin-top:0">
+          <label for="coachFocus">Área de análisis</label>
+          <select id="coachFocus" onchange="renderCoach()">
+            <option value="general">Visión general</option>
+            <option value="shooting">Tiro</option>
+            <option value="creation">Creación y decisiones</option>
+            <option value="rebounding">Rebote</option>
+            <option value="defense">Defensa</option>
+          </select>
+        </div>
+        <div id="coachInsights" aria-live="polite"><div class="empty">Cuando registres partidos, aparecerán aquí tus conclusiones.</div></div>
+        <button class="secondary" type="button" style="width:100%;margin-top:12px" onclick="renderCoach();toast('Análisis actualizado')">Actualizar análisis</button>
+      </div>
+      <p class="form-hint" style="margin-top:12px">Coach v1: análisis automático basado en tus registros. No se envían tus datos a ningún servicio externo y todavía no hay un modelo de IA conversacional conectado. Utilízalo como orientación, no como sustituto de tu entrenador.</p>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="eyebrow">PLAYER IDENTITY</div>
+      <h1 class="page-title">Scout Profile.</h1>
+      <p class="sub">Tu ficha deportiva, creada con tus datos y estadísticas reales.</p>
+      <div class="section-head"><h2>Vista previa</h2><small id="profileSeasonLabel">Temporada</small></div>
+      <div class="card profile-card">
+        <div class="profile-card-top">
+          <div class="profile-identity">
+            <div class="profile-monogram" id="profileMonogram">BJ</div>
+            <div style="min-width:0"><h2 id="profilePreviewName">Tu nombre deportivo</h2><p id="profilePreviewTeam">Añade tu equipo para completar la ficha</p></div>
           </div>
-          <button class="primary" type="submit" style="width:100%;margin-top:7px">Buscar en fuentes FCBQ ↗</button>
-        </form>
-        <div class="scout-status" id="scoutStatus" data-state="waiting" aria-live="polite">
-          <div class="scout-status-icon" id="scoutStatusIcon">⌕</div>
-          <div class="scout-status-copy">
-            <strong id="scoutStatusTitle">Listo para buscar</strong>
-            <p id="scoutStatusText">Introduce los datos del equipo. La búsqueda se abrirá en una pestaña aparte y consultará páginas públicas indexadas de basquetcatala.cat.</p>
+          <div class="profile-tags">
+            <span class="profile-tag" id="profilePreviewPosition">Posición sin indicar</span>
+            <span class="profile-tag" id="profilePreviewCategory">Categoría sin indicar</span>
+            <span class="profile-tag" id="profilePreviewNumber">Dorsal —</span>
           </div>
         </div>
-        <div class="scout-query-preview" id="scoutQueryPreview" hidden></div>
-        <p class="scout-note">Importante: esta primera versión abre una búsqueda externa. Todavía no importa resultados ni clasificaciones dentro de BJ Hub porque la FCBQ no ofrece una API pública documentada para conectar directamente desde esta web. No se mostrarán estadísticas inventadas.</p>
+        <div class="profile-stats">
+          <div class="profile-stat"><strong id="profilePpg">—</strong><span>Pts / partido</span></div>
+          <div class="profile-stat"><strong id="profileRpg">—</strong><span>Reb / partido</span></div>
+          <div class="profile-stat"><strong id="profileApg">—</strong><span>Ast / partido</span></div>
+          <div class="profile-stat"><strong id="profileTotalGames">0</strong><span>Partidos</span></div>
+        </div>
+        <div class="profile-card-foot" id="profileBioPreview">Tu resumen personal aparecerá aquí si decides añadirlo.</div>
       </div>
-
-      <div class="section-head"><h2>Fuentes oficiales</h2><small>Consulta externa</small></div>
+      <div class="section-head"><h2>Editar perfil</h2><small>Solo en este dispositivo</small></div>
       <div class="card">
-        <div class="scout-source">
-          <div><strong>Web oficial FCBQ</strong><small>Competiciones, clubs y noticias</small></div>
-          <a class="scout-link" href="https://www.basquetcatala.cat/" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
-        </div>
-        <div class="scout-source">
-          <div><strong>App Bàsquet Català</strong><small>Horarios, resultados, estadísticas y clasificaciones</small></div>
-          <a class="scout-link" href="https://play.google.com/store/apps/details?id=cat.basquetcatala.appbasket" target="_blank" rel="noopener noreferrer">Ver app ↗</a>
-        </div>
+        <form id="profileForm">
+          <div class="profile-form-grid">
+            <div class="field wide"><label for="profileName">Nombre deportivo o apodo</label><input id="profileName" maxlength="40" placeholder="Ej. J. Bernardos" autocomplete="nickname"></div>
+            <div class="field"><label for="profileClub">Club o equipo</label><input id="profileClub" maxlength="60" placeholder="Ej. Mi club"></div>
+            <div class="field"><label for="profileCategory">Categoría</label><select id="profileCategory"><option value="">Sin indicar</option><option>Premini</option><option>Mini</option><option>Preinfantil</option><option>Infantil</option><option>Cadet</option><option>Júnior</option><option>Sots-21</option><option>Sènior</option></select></div>
+            <div class="field"><label for="profileSeason">Temporada de las estadísticas</label><select id="profileSeason"><option value="2026/27">2026/27</option></select></div>
+            <div class="field"><label for="profilePosition">Posición</label><select id="profilePosition"><option value="">Sin indicar</option><option>Base</option><option>Escolta</option><option>Alero</option><option>Ala-pívot</option><option>Pívot</option><option>Versátil</option></select></div>
+            <div class="field"><label for="profileNumber">Dorsal (opcional)</label><input id="profileNumber" type="number" min="0" max="99" placeholder="—"></div>
+            <div class="field wide"><label for="profileBio">Breve descripción (opcional)</label><textarea id="profileBio" maxlength="160" placeholder="Cómo te gusta jugar o qué quieres destacar..."></textarea></div>
+          </div>
+          <button class="primary" type="submit" style="width:100%;margin-top:5px">Guardar perfil</button>
+        </form>
       </div>
+      <div class="section-head"><h2>Compartir ficha</h2></div>
+      <div class="card">
+        <p class="sub" style="margin-bottom:13px">Comparte solo la información que hayas decidido incluir. No se crea un perfil público ni un enlace web.</p>
+        <div class="form-actions"><button class="secondary" type="button" onclick="shareScoutProfile()">Compartir ficha</button><button class="secondary" type="button" onclick="downloadScoutProfile()">Descargar .txt</button></div>
+      </div>
+      <p class="privacy-note" style="margin-top:12px">Privacidad: el perfil se guarda en este dispositivo. Evita añadir teléfono, dirección, colegio u otros datos de contacto. Solo se comparte cuando pulsas uno de los botones.</p>
     </section>
   </main>
 </div>
@@ -504,7 +536,8 @@
   <button class="nav-btn" data-page="agenda" onclick="showPage('agenda')"><span class="ico">▦</span>Agenda</button>
   <button class="nav-btn" data-page="goals" onclick="showPage('goals')"><span class="ico">◎</span>Objetivos</button>
   <button class="nav-btn" data-page="analysis" onclick="showPage('analysis')"><span class="ico">⌁</span>Análisis</button>
-  <button class="nav-btn" data-page="scout" onclick="showPage('scout')"><span class="ico">⌕</span>Scout</button>
+  <button class="nav-btn" data-page="coach" onclick="showPage('coach')"><span class="ico">✦</span>Coach</button>
+  <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span class="ico">▣</span>Perfil</button>
 </div></nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -536,12 +569,15 @@
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const STORAGE_KEYS = {games:'bj_games',goals:'bj_goals',tasks:'bj_tasks'};
+const STORAGE_KEYS = {games:'bj_games',goals:'bj_goals',tasks:'bj_tasks',profile:'bj_profile'};
 const todayKey = () => dateKey(new Date());
 const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `bj-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
 function readArray(key){
   try{const value=JSON.parse(localStorage.getItem(key));return Array.isArray(value)?value:[];}catch{return [];}
+}
+function readObject(key){
+  try{const value=JSON.parse(localStorage.getItem(key));return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}catch{return {};}
 }
 function dateKey(value){
   const d=value instanceof Date?new Date(value):new Date(`${value}T12:00:00`);
@@ -569,6 +605,7 @@ function save(){
     localStorage.setItem(STORAGE_KEYS.games,JSON.stringify(games));
     localStorage.setItem(STORAGE_KEYS.goals,JSON.stringify(goals));
     localStorage.setItem(STORAGE_KEYS.tasks,JSON.stringify(tasks));
+    localStorage.setItem(STORAGE_KEYS.profile,JSON.stringify(profile));
     return true;
   }catch(error){toast('No se pudieron guardar los datos. Exporta una copia.');return false;}
 }
@@ -681,10 +718,16 @@ function normalizeGame(g){
 }
 function normalizeGoal(g){return {id:safeId(g.id),name:String(g.name||'Objetivo').slice(0,70),target:Math.max(1,number(g.target)||1),progress:Math.min(Math.max(0,number(g.progress)),Math.max(1,number(g.target)||1))};}
 function normalizeTask(t){return {id:safeId(t.id),title:String(t.title||'Actividad').slice(0,80),date:/^\d{4}-\d{2}-\d{2}$/.test(t.date||'')?t.date:todayKey(),time:/^\d{2}:\d{2}$/.test(t.time||'')?t.time:'',category:['Basket','Estudios','Personal'].includes(t.category)?t.category:'Personal',description:String(t.description||'').slice(0,250),done:Boolean(t.done)};}
+function normalizeProfile(p){
+  const positions=['','Base','Escolta','Alero','Ala-pívot','Pívot','Versátil'];
+  const categories=['','Premini','Mini','Preinfantil','Infantil','Cadet','Júnior','Sots-21','Sènior'];
+  return {name:String(p.name||'').trim().slice(0,40),club:String(p.club||'').trim().slice(0,60),category:categories.includes(p.category)?p.category:'',season:String(p.season||seasonForDate(todayKey())).slice(0,20),position:positions.includes(p.position)?p.position:'',number:p.number===''||p.number==null?'':String(Math.max(0,Math.min(99,Math.floor(number(p.number))))),bio:String(p.bio||'').trim().slice(0,160)};
+}
 
 let games=readArray(STORAGE_KEYS.games).map(normalizeGame);
 let goals=readArray(STORAGE_KEYS.goals).map(normalizeGoal);
 let tasks=readArray(STORAGE_KEYS.tasks).map(normalizeTask);
+let profile=normalizeProfile(readObject(STORAGE_KEYS.profile));
 let seasonFilter='all',selectedDate=todayKey(),weekOffset=0,editingGameId=null,editingTaskId=null;
 let modalAction=null;
 let shotDraft=[];
@@ -715,14 +758,17 @@ function gameOutcome(g){
 function seasonOptions(){
   const values=[...new Set([...games.map(g=>g.season),seasonForDate(todayKey())])].filter(Boolean).sort((a,b)=>b.localeCompare(a));
   const options=[{value:'all',label:'Todas'} ,...values.map(v=>({value:v,label:v}))];
-  ['seasonFilter','analysisSeasonFilter'].forEach(id=>{
+  if(profile.season&&!values.includes(profile.season))options.push({value:profile.season,label:profile.season});
+  ['seasonFilter','analysisSeasonFilter','coachSeasonFilter'].forEach(id=>{
     const el=$(id);if(!el)return;el.innerHTML=options.map(o=>`<option value="${safe(o.value)}">${safe(o.label)}</option>`).join('');
     el.value=options.some(o=>o.value===seasonFilter)?seasonFilter:'all';
   });
+  const profileSeason=$('profileSeason');
+  if(profileSeason){profileSeason.innerHTML=options.filter(o=>o.value!=='all').map(o=>`<option value="${safe(o.value)}">${safe(o.label)}</option>`).join('');profileSeason.value=profile.season;}
 }
 function setSeasonFilter(value){seasonFilter=value;render();}
 function render(){
-  seasonOptions();renderDashboard();renderGames();renderAgenda();renderGoals();renderAnalysis();renderShotMap();
+  seasonOptions();renderDashboard();renderGames();renderAgenda();renderGoals();renderAnalysis();renderShotMap();renderCoach();renderProfile();
 }
 
 /* DASHBOARD */
@@ -1007,9 +1053,99 @@ function renderAnalysis(){
   renderAnalysisShotMap(list);
 }
 
+
+/* AI BASKET COACH · ANALISIS LOCAL */
+function coachInsight(kind,title,body){
+  const labels={general:'VISIÓN GENERAL',trend:'TENDENCIA',shooting:'TIRO',creation:'CREACIÓN',rebounding:'REBOTE',defense:'DEFENSA',data:'DATOS'};
+  return '<article class="coach-insight"><span class="tag">'+(labels[kind]||'ANÁLISIS')+'</span><strong>'+safe(title)+'</strong><p>'+safe(body)+'</p></article>';
+}
+function coachInsightSet(list,focus){
+  if(!list.length)return '<div class="empty">Aún no hay partidos de esta temporada. Registra tu primer partido en Basket para que BJ Coach pueda analizar tus datos.</div>';
+  const items=[],ordered=[...list].sort((a,b)=>a.date.localeCompare(b.date));
+  const avgPts=average(list,'points'),avgReb=average(list,'rebounds'),avgAst=average(list,'assists');
+  if(focus==='general'){
+    items.push(coachInsight('general','Tu punto de partida','En '+list.length+' partidos registrados promedias '+avgPts+' puntos, '+avgReb+' rebotes y '+avgAst+' asistencias por partido.'));
+    if(ordered.length>=6){
+      const previous=ordered.slice(-6,-3),recent=ordered.slice(-3),oldAvg=Number(average(previous,'points')),newAvg=Number(average(recent,'points')),diff=newAvg-oldAvg;
+      const trend=diff>0.15?'por encima':diff< -0.15?'por debajo':'muy cerca';
+      items.push(coachInsight('trend','Evolución de anotación','En tus últimos 3 partidos promedias '+newAvg.toFixed(1)+' puntos, frente a '+oldAvg.toFixed(1)+' en los 3 anteriores. Estás '+trend+' de tu media anterior ('+(diff>0?'+':'')+diff.toFixed(1)+').'));
+    }else items.push(coachInsight('data','Todavía hay pocos partidos','Con 6 partidos podremos comparar tus 3 actuaciones más recientes con las 3 anteriores. De momento, usa estas medias como referencia inicial.'));
+    const tracked=ordered.filter(g=>g.shotTracked),attempts=tracked.reduce((n,g)=>n+number(g.twoAtt)+number(g.threeAtt)+number(g.ftAtt),0),made=tracked.reduce((n,g)=>n+number(g.twoMade)+number(g.threeMade)+number(g.ftMade),0);
+    items.push(attempts?coachInsight('shooting','Registro de tiro','Has registrado '+made+' aciertos de '+attempts+' intentos ('+percent(made,attempts)+'). La muestra incluye '+tracked.length+' partidos con datos de lanzamiento.'):coachInsight('shooting','Falta información de tiro','No hay lanzamientos registrados todavía. Usa el Shot Tracker o los campos de tiro para que podamos analizar tus porcentajes.'));
+  }else if(focus==='shooting'){
+    const tracked=ordered.filter(g=>g.shotTracked),attempts=key=>tracked.reduce((n,g)=>n+number(g[key]),0),made=key=>tracked.reduce((n,g)=>n+number(g[key]),0);
+    const parts=[['Dobles','twoMade','twoAtt'],['Triples','threeMade','threeAtt'],['Tiros libres','ftMade','ftAtt']];
+    if(!parts.some(part=>attempts(part[2])>0))items.push(coachInsight('shooting','Registra tus lanzamientos','Aún no hay datos de tiro. Anota convertidos e intentados en tus partidos y registra también la posición de cada lanzamiento en el mapa.'));
+    else parts.forEach(part=>{if(attempts(part[2]))items.push(coachInsight('shooting',part[0],made(part[1])+' de '+attempts(part[2])+' intentos · '+percent(made(part[1]),attempts(part[2]))+'. Esta cifra resume únicamente los partidos donde registraste esos tiros.'));});
+    const mapped=tracked.flatMap(g=>Array.isArray(g.shots)?g.shots:[]);
+    if(mapped.length){
+      const zones={};mapped.forEach(shot=>{const key=shot.zone||'Zona sin clasificar';if(!zones[key])zones[key]={made:0,total:0};zones[key].total++;if(shot.made)zones[key].made++;});
+      const ranked=Object.entries(zones).filter(([,v])=>v.total>=3).sort((a,b)=>(b[1].made/b[1].total)-(a[1].made/a[1].total));
+      if(ranked.length){const [zone,v]=ranked[0];items.push(coachInsight('shooting','Zona con más acierto registrado',zone+': '+v.made+' de '+v.total+' ('+percent(v.made,v.total)+'). Revisa también cuántos intentos has hecho en cada zona antes de sacar conclusiones.'));}
+    }
+  }else if(focus==='creation'){
+    const assists=sum(list,'assists'),turnovers=sum(list,'turnovers');
+    items.push(coachInsight('creation','Asistencias y pérdidas','Promedias '+avgAst+' asistencias y '+average(list,'turnovers')+' pérdidas por partido. Son estadísticas para revisar junto con los minutos y el papel que tienes en cada encuentro.'));
+    items.push(coachInsight('creation','Lectura de decisiones','En tus registros aparecen '+assists+' asistencias y '+turnovers+' pérdidas en total. En tus próximos entrenamientos puedes fijarte en la toma de decisiones y en encontrar al compañero libre.'));
+  }else if(focus==='rebounding'){
+    items.push(coachInsight('rebounding','Tu actividad en el rebote','Promedias '+avgReb+' rebotes por partido. La media se calcula con todos los encuentros de la temporada seleccionada.'));
+    items.push(coachInsight('rebounding','Qué puedes observar','Al revisar tus próximos partidos, separa los rebotes ofensivos y defensivos si puedes conseguir ese dato. BJ Hub todavía registra el total combinado.'));
+  }else if(focus==='defense'){
+    items.push(coachInsight('defense','Estadísticas defensivas registradas','Promedias '+average(list,'steals')+' robos y '+average(list,'blocks')+' tapones por partido.'));
+    items.push(coachInsight('defense','Una lectura más completa','Los robos y tapones no describen toda la defensa. También cuentan la posición, la comunicación, las ayudas y el balance defensivo, aspectos que no se pueden deducir solo de estas cifras.'));
+  }
+  return items.join('');
+}
+function renderCoach(){
+  const list=selectedGames(),seasonText=seasonFilter==='all'?'todas las temporadas':seasonFilter;
+  $('coachDataLabel').textContent=list.length+' partidos · '+seasonText;$('coachGames').textContent=list.length;
+  $('coachPpg').textContent=list.length?average(list,'points'):'—';$('coachRpg').textContent=list.length?average(list,'rebounds'):'—';$('coachApg').textContent=list.length?average(list,'assists'):'—';
+  $('coachHeadline').textContent=list.length?'Tu juego, sobre datos reales.':'Tu análisis empieza aquí.';
+  $('coachSummary').textContent=list.length?'El análisis utiliza '+list.length+' partidos registrados. Cambia el área para revisar distintos aspectos de tu rendimiento.':'Registra partidos para descubrir tendencias de tu rendimiento.';
+  $('coachInsights').innerHTML=coachInsightSet(list,$('coachFocus')?.value||'general');
+}
+
+/* SCOUT PROFILE · FICHA DEPORTIVA PRIVADA */
+function profileGames(){return games.filter(game=>game.season===profile.season).sort((a,b)=>a.date.localeCompare(b.date));}
+function profileInitials(name){const parts=String(name||'').trim().split(/\s+/).filter(Boolean);return parts.length?parts.slice(0,2).map(part=>part.charAt(0)).join('').toUpperCase():'BJ';}
+function fillProfileForm(){
+  $('profileName').value=profile.name;$('profileClub').value=profile.club;$('profileCategory').value=profile.category;
+  $('profileSeason').value=profile.season;$('profilePosition').value=profile.position;$('profileNumber').value=profile.number;$('profileBio').value=profile.bio;
+}
+function renderProfile(){
+  const list=profileGames();
+  $('profileMonogram').textContent=profileInitials(profile.name);$('profilePreviewName').textContent=profile.name||'Tu nombre deportivo';
+  $('profilePreviewTeam').textContent=profile.club||'Añade tu club o equipo';$('profilePreviewPosition').textContent=profile.position||'Posición sin indicar';
+  $('profilePreviewCategory').textContent=profile.category||'Categoría sin indicar';$('profilePreviewNumber').textContent=profile.number===''?'Dorsal —':'Dorsal '+profile.number;
+  $('profileSeasonLabel').textContent=profile.season;$('profilePpg').textContent=list.length?average(list,'points'):'—';
+  $('profileRpg').textContent=list.length?average(list,'rebounds'):'—';$('profileApg').textContent=list.length?average(list,'assists'):'—';
+  $('profileTotalGames').textContent=list.length;$('profileBioPreview').textContent=profile.bio||'Ficha privada · Estadísticas de la temporada seleccionada.';
+}
+$('profileForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  profile=normalizeProfile({name:$('profileName').value,club:$('profileClub').value,category:$('profileCategory').value,season:$('profileSeason').value,position:$('profilePosition').value,number:$('profileNumber').value,bio:$('profileBio').value});
+  save();seasonOptions();renderProfile();toast('Perfil guardado');
+});
+function scoutProfileText(){
+  const list=profileGames(),lines=['BJ HUB · SCOUT PROFILE','Jugador: '+(profile.name||'Sin indicar'),'Club/equipo: '+(profile.club||'Sin indicar'),'Categoría: '+(profile.category||'Sin indicar'),'Temporada: '+profile.season,'Posición: '+(profile.position||'Sin indicar'),'Dorsal: '+(profile.number===''?'Sin indicar':profile.number),profile.bio?'Descripción: '+profile.bio:'','','ESTADÍSTICAS DE TEMPORADA','Partidos registrados: '+list.length,'Puntos por partido: '+(list.length?average(list,'points'):'Sin datos'),'Rebotes por partido: '+(list.length?average(list,'rebounds'):'Sin datos'),'Asistencias por partido: '+(list.length?average(list,'assists'):'Sin datos')];
+  return lines.filter(Boolean).join('\n');
+}
+async function shareScoutProfile(){
+  const text=scoutProfileText();
+  try{if(navigator.share){await navigator.share({title:'BJ Hub · Scout Profile',text});return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);toast('Ficha copiada');return;}
+    toast('Compartir no está disponible en este navegador. Descarga la ficha.');
+  }catch(error){if(error&&error.name!=='AbortError')toast('No se pudo compartir la ficha.');}
+}
+function downloadScoutProfile(){
+  const blob=new Blob([scoutProfileText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='bj-hub-scout-profile.txt';document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Ficha descargada');
+}
+
 /* BACKUPS AND CONFIRMATION */
 function exportData(){
-  const backup={app:'BJ Hub',version:2,exportedAt:new Date().toISOString(),games,goals,tasks};
+  const backup={app:'BJ Hub',version:3,exportedAt:new Date().toISOString(),games,goals,tasks,profile};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=`bj-hub-copia-${todayKey()}.json`;document.body.appendChild(a);a.click();a.remove();
@@ -1023,8 +1159,8 @@ $('importFile').addEventListener('change',async event=>{
     if(!data||!Array.isArray(data.games)||!Array.isArray(data.goals)||!Array.isArray(data.tasks))throw new Error('format');
     if(data.games.length>10000||data.goals.length>1000||data.tasks.length>10000)throw new Error('limit');
     openConfirm('Importar copia','Se sustituirán tus partidos, objetivos y agenda actuales por los del archivo.',()=>{
-      games=data.games.map(normalizeGame);goals=data.goals.map(normalizeGoal);tasks=data.tasks.map(normalizeTask);
-      editingGameId=null;editingTaskId=null;save();resetGameForm();resetTaskForm();render();toast('Copia importada correctamente');
+      games=data.games.map(normalizeGame);goals=data.goals.map(normalizeGoal);tasks=data.tasks.map(normalizeTask);profile=normalizeProfile(data.profile||{});
+      editingGameId=null;editingTaskId=null;save();resetGameForm();resetTaskForm();fillProfileForm();render();toast('Copia importada correctamente');
     });
   }catch{toast('El archivo no es una copia válida de BJ Hub.');}
   event.target.value='';
@@ -1039,57 +1175,14 @@ $('modalBackdrop').addEventListener('click',event=>{if(event.target===$('modalBa
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeConfirm();});
 function confirmReset(){
   openConfirm('Borrar todos los datos','Se borrarán de este dispositivo tus partidos, agenda y objetivos. Esta acción no se puede deshacer.',()=>{
-    games=[];goals=[];tasks=[];seasonFilter='all';editingGameId=null;editingTaskId=null;save();resetGameForm();resetTaskForm();render();toast('Datos borrados');
+    games=[];goals=[];tasks=[];profile=normalizeProfile({});seasonFilter='all';editingGameId=null;editingTaskId=null;save();resetGameForm();resetTaskForm();fillProfileForm();render();toast('Datos borrados');
   });
 }
 
 
-/* TEAM SCOUT · BUSQUEDA EXTERNA FCBQ */
-$('scoutForm').addEventListener('submit',event=>{
-  event.preventDefault();
-  const season=$('scoutSeason').value.trim();
-  const category=$('scoutCategory').value.trim();
-  const gender=$('scoutGender').value.trim();
-  const team=$('scoutTeam').value.trim();
-  if(!season||!category||!team){
-    $('scoutStatus').dataset.state='waiting';
-    $('scoutStatusIcon').textContent='!';
-    $('scoutStatusTitle').textContent='Faltan datos';
-    $('scoutStatusText').textContent='Selecciona temporada y categoría e introduce el nombre del equipo.';
-    return;
-  }
-  const terms=[team,category,gender,season].filter(Boolean).map(value=>'"'+value+'"').join(' ');
-  const query='site:basquetcatala.cat '+terms+' -site:totbasquet.basquetcatala.cat';
-  const url='https://www.google.com/search?q='+encodeURIComponent(query);
-  $('scoutStatus').dataset.state='external';
-  $('scoutStatusIcon').textContent='↗';
-  $('scoutStatusTitle').textContent='Búsqueda abierta fuera de BJ Hub';
-  $('scoutStatusText').textContent='Se ha abierto una búsqueda de páginas públicas de la FCBQ. Comprueba que cada resultado corresponde a la temporada y equipo correctos.';
-  $('scoutQueryPreview').hidden=false;
-  $('scoutQueryPreview').textContent='Búsqueda: '+query;
-  $('scoutFallbackLink')?.remove();
-  const opened=window.open(url,'_blank');
-  if(opened)opened.opener=null;
-  if(!opened){
-    $('scoutStatusText').textContent='El navegador ha bloqueado la pestaña. Permite ventanas emergentes para BJ Hub o utiliza el enlace de búsqueda que aparece debajo.';
-    const link=document.createElement('a');
-    link.className='scout-link';
-    link.href=url;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    link.textContent='Abrir búsqueda FCBQ ↗';
-    link.style.display='inline-block';
-    link.style.marginTop='10px';
-    link.id='scoutFallbackLink';
-    $('scoutStatus').querySelector('.scout-status-copy').appendChild(link);
-  }else{
-    $('scoutFallbackLink')?.remove();
-  }
-});
-
 /* STARTUP AND PWA */
 $('gameDate').value=todayKey();$('seasonInput').value=seasonForDate(todayKey());$('taskDate').value=selectedDate;
-save();render();
+fillProfileForm();save();render();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
 </body>
