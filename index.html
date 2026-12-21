@@ -246,7 +246,7 @@
 <div class="app">
   <header>
     <div class="brand"><div class="logo">B</div>BJ <em>HUB</em></div>
-    <div class="top-actions"><button class="avatar" type="button" aria-label="Abrir perfil" title="Mi perfil" onclick="showPage('profile')">J</button></div>
+    <div class="top-actions"><button class="avatar" id="profileAvatar" type="button" aria-label="Abrir perfil" title="Mi perfil" onclick="showPage('profile')">J</button></div>
   </header>
 
   <main>
@@ -1243,6 +1243,7 @@ function fillProfileForm(){
 }
 function renderProfile(){
   const list=profileGames();
+  $('profileAvatar').textContent=profileInitials(profile.name);
   $('profileMonogram').textContent=profileInitials(profile.name);$('profilePreviewName').textContent=profile.name||'Tu nombre deportivo';
   $('profilePreviewTeam').textContent=profile.club||'Añade tu club o equipo';$('profilePreviewPosition').textContent=profile.position||'Posición sin indicar';
   $('profilePreviewCategory').textContent=profile.category||'Categoría sin indicar';$('profilePreviewNumber').textContent=profile.number===''?'Dorsal —':'Dorsal '+profile.number;
