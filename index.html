@@ -1,522 +1,623 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d0b">
-  <meta name="description" content="BJ Hub: tu centro de baloncesto, objetivos y organización.">
+  <meta name="description" content="BJ Hub: estadísticas de baloncesto, temporadas, objetivos y agenda semanal.">
   <title>BJ Hub</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
-    :root {
-      --bg:#090d0b;--panel:#111815;--panel2:#18221b;
-      --green:#b7ff5a;--text:#f4f7f2;--muted:#87928a;
-      --border:#26332a;--blue:#69aaff;--orange:#ffb65c;
-      --purple:#bd9aff;--red:#ff7777;
-    }
+    :root{color-scheme:dark;--bg:#090d0b;--panel:#111815;--panel2:#18221b;--green:#b7ff5a;--text:#f4f7f2;--muted:#87928a;--border:#26332a;--blue:#85baff;--purple:#c3a5ff;--red:#ff8585;--orange:#ffc16d;--radius:18px}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh;padding-bottom:100px}
-    button,input,select,textarea{font:inherit}
-    button{cursor:pointer}
-    .app{max-width:1050px;margin:auto;padding:20px 17px}
-    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
-    .brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:950;letter-spacing:-1px}
-    .logo{width:39px;height:39px;border-radius:13px;background:var(--green);color:#10170c;display:grid;place-items:center;font-size:23px}
-    .brand span{color:var(--green)}
-    .avatar{width:39px;height:39px;border-radius:50%;background:var(--panel2);border:1px solid var(--border);display:grid;place-items:center;font-weight:800}
-    .eyebrow{font-size:10px;color:var(--green);font-weight:900;letter-spacing:2px;text-transform:uppercase}
-    h1{font-size:clamp(28px,6vw,39px);letter-spacing:-1.7px;margin:7px 0}
-    h2{font-size:17px;letter-spacing:-.4px}
+    body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .app{max-width:1080px;margin:0 auto;padding:18px 17px 30px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:950;letter-spacing:-.9px}
+    .logo{width:38px;height:38px;display:grid;place-items:center;background:var(--green);border-radius:13px;color:#10170c;font-size:21px}
+    .brand em{font-style:normal;color:var(--green)}
+    .top-actions{display:flex;align-items:center;gap:8px}
+    .avatar{width:38px;height:38px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;background:var(--panel2);font-weight:850}
+    .eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--green);font-weight:900}
+    h1{font-size:clamp(28px,5.5vw,39px);line-height:1.05;letter-spacing:-1.6px;margin:8px 0}
+    h2{font-size:16px;letter-spacing:-.35px}
+    h3{font-size:14px}
+    .page-title{font-size:30px}
     .sub{font-size:13px;color:var(--muted);line-height:1.55}
-    .page{display:none}.page.active{display:block}
-    .hero{margin:22px 0;background:linear-gradient(120deg,#203622,#111a14 70%,#1b281b);border:1px solid #344b32;border-radius:24px;padding:24px;position:relative;overflow:hidden}
-    .hero:after{content:"🏀";position:absolute;right:5px;bottom:-24px;font-size:130px;opacity:.13;transform:rotate(-18deg)}
-    .hero h2{font-size:25px;margin:9px 0;max-width:250px}
-    .hero p{color:#bdc9bd;font-size:13px;line-height:1.6;max-width:260px}
-    .primary{background:var(--green);color:#10170c;border:0;border-radius:12px;padding:12px 17px;font-weight:900;min-height:45px}
-    .secondary{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:11px;padding:10px 13px;min-height:43px}
-    .danger{color:var(--red)}
-    .section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px;gap:10px}
-    .section-head small{color:var(--muted);font-size:11px}
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-    .stat,.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px;min-width:0}
-    .stat .symbol{font-size:18px}
-    .stat strong{display:block;font-size:26px;letter-spacing:-1px;margin:9px 0 3px}
-    .stat small{font-size:11px;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}
-    .chart{height:180px;margin-top:14px}
-    .chart svg{width:100%;height:100%;overflow:visible}
-    .chart-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:7px}
-    .match{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
-    .match:last-child{border:0;padding-bottom:0}
-    .match strong{font-size:13px;display:block}
-    .match small{font-size:11px;color:var(--muted)}
-    .score{font-weight:900;font-size:17px}
-    .empty{color:var(--muted);font-size:12px;line-height:1.6;padding:14px 0}
-    .field{margin:13px 0}
-    label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
-    input,select,textarea{width:100%;background:#0b110d;color:var(--text);border:1px solid var(--border);border-radius:11px;padding:12px;outline:none;min-height:44px}
-    textarea{resize:vertical;min-height:75px}
+    .page{display:none}.page.active{display:block;animation:appear .18s ease-out}
+    @keyframes appear{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .hero{margin:21px 0;background:linear-gradient(115deg,#203622,#111a14 68%,#1b281b);border:1px solid #344b32;border-radius:24px;padding:23px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(183,255,90,.16);border-radius:50%;right:-66px;top:-35px;box-shadow:0 0 0 22px rgba(183,255,90,.035),0 0 0 46px rgba(183,255,90,.025)}
+    .hero h2{font-size:25px;line-height:1.08;margin:10px 0;max-width:260px;position:relative;z-index:1}
+    .hero p{font-size:13px;color:#bdc9bd;line-height:1.55;max-width:280px;position:relative;z-index:1}
+    .hero .primary{position:relative;z-index:1;margin-top:17px}
+    .primary,.secondary,.ghost,.danger-btn{min-height:44px;border-radius:12px;padding:10px 14px;font-weight:850;font-size:12px}
+    .primary{background:var(--green);border:1px solid var(--green);color:#10170c}
+    .secondary{background:var(--panel2);border:1px solid var(--border);color:var(--text)}
+    .ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+    .danger-btn{background:rgba(255,133,133,.08);border:1px solid rgba(255,133,133,.2);color:var(--red)}
+    .small-btn{min-height:34px;padding:7px 10px;border-radius:9px;font-size:11px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 12px}
+    .section-head small{font-size:11px;color:var(--muted)}
+    .card,.stat{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;min-width:0}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .stat .label{font-size:10px;color:var(--muted);font-weight:750}
+    .stat strong{display:block;font-size:27px;line-height:1.2;letter-spacing:-1px;margin:7px 0 3px}
+    .stat small{font-size:10px;color:var(--muted)}
+    .stat .unit{font-size:12px;color:var(--muted);font-weight:650;letter-spacing:0}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0}
+    .toolbar select{width:auto;min-width:135px}
+    .grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+    .chart{display:flex;align-items:flex-end;gap:9px;height:166px;padding:16px 3px 22px;border-bottom:1px solid var(--border);overflow:hidden}
+    .bar-wrap{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}
+    .bar-value{font-size:10px;color:var(--text);font-weight:800}
+    .bar{width:min(28px,75%);min-height:3px;border-radius:6px 6px 2px 2px;background:var(--green);opacity:.88}
+    .bar-date{font-size:9px;color:var(--muted);white-space:nowrap}
+    .record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .record{background:var(--panel2);border-radius:12px;padding:12px}
+    .record strong{display:block;font-size:22px;letter-spacing:-.8px}
+    .record span{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+    .match{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+    .match:last-child{border-bottom:0;padding-bottom:0}.match:first-child{padding-top:0}
+    .match strong{display:block;font-size:13px;overflow-wrap:anywhere}
+    .match small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+    .match-score{font-size:15px;font-weight:900;text-align:right;white-space:nowrap}
+    .tag{display:inline-flex;align-items:center;padding:4px 7px;border-radius:6px;background:var(--panel2);font-size:9px;font-weight:850;color:var(--green)}
+    .tag.win{color:var(--green)}.tag.loss{color:var(--red)}.tag.draw{color:var(--orange)}
+    .empty{color:var(--muted);font-size:12px;line-height:1.6;padding:13px 0}
+    .field{margin:12px 0;min-width:0}
+    label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:7px}
+    input,select,textarea{width:100%;min-width:0;background:#0b110d;color:var(--text);border:1px solid var(--border);border-radius:11px;padding:11px 12px;min-height:44px;outline:none}
+    textarea{min-height:78px;resize:vertical}
     input:focus,select:focus,textarea:focus{border-color:var(--green)}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    input::placeholder,textarea::placeholder{color:#59645b}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 11px}
     .wide{grid-column:1/-1}
-    .page-title{font-size:29px;margin:8px 0 4px;letter-spacing:-1px}
-    .weekbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 14px}
-    .weekbar strong{font-size:18px;letter-spacing:-.5px}
-    .arrows{display:flex;gap:7px}
-    .arrow{width:39px;height:39px;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:white;font-size:20px}
+    .form-actions{display:flex;gap:8px;margin-top:12px}.form-actions>*{flex:1}
+    .form-hint{color:var(--muted);font-size:10px;line-height:1.5;margin:6px 0 12px}
+    .subsection{font-size:11px;color:var(--green);font-weight:900;letter-spacing:1px;text-transform:uppercase;margin:16px 0 7px}
+    .shot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .shot{background:#0d140f;border:1px solid var(--border);border-radius:12px;padding:10px}
+    .shot b{font-size:11px;display:block;margin-bottom:8px}
+    .shot .pair{display:flex;align-items:center;gap:5px}
+    .shot input{padding:8px 5px;text-align:center;min-height:40px}
+    .shot span{color:var(--muted);font-size:11px}
+    .table-list{display:flex;flex-direction:column}
+    .game-row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border)}
+    .game-row:last-child{border-bottom:0}
+    .game-info{flex:1;min-width:0}
+    .game-info strong{display:block;font-size:13px;overflow-wrap:anywhere}
+    .game-info small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}
+    .game-result{text-align:right;min-width:58px}.game-result strong{display:block;font-size:14px}
+    .game-result small{font-size:9px;color:var(--muted)}
+    .row-actions{display:flex;gap:4px}
+    .icon-button{min-width:36px;min-height:36px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);color:var(--muted);font-size:14px}
+    .weekbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:21px 0 13px}
+    .weekbar strong{font-size:16px}.arrows{display:flex;gap:6px}
+    .arrow{width:39px;height:39px;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:var(--text);font-size:20px}
     .weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-    .day{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:13px;min-width:0;min-height:76px;padding:9px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-    .day .letter{font-size:10px;color:var(--muted);font-weight:800}
-    .day .number{font-size:17px;font-weight:850}
-    .day .dot{width:5px;height:5px;border-radius:50%;background:transparent}
-    .day.has-events .dot{background:var(--green)}
-    .day.selected{background:var(--green);border-color:var(--green);color:#10170c}
-    .day.selected .letter{color:#34452a}
-    .day.selected .dot{background:#10170c}
-    .agenda-date{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px}
-    .agenda-date h2{font-size:18px}
-    .event{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start}
-    .event:last-child{border-bottom:0}
-    .event-time{font-size:11px;color:var(--muted);width:43px;padding-top:3px;flex-shrink:0}
-    .event-bar{width:4px;min-height:43px;border-radius:5px;flex-shrink:0}
-    .event-main{flex:1;min-width:0}
-    .event-main strong{font-size:13px;display:block;overflow-wrap:anywhere}
-    .event-main p{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
-    .event-actions{display:flex;gap:5px}
-    .icon-btn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:4px}
-    .done .event-main strong{text-decoration:line-through;color:var(--muted)}
-    .category{display:inline-block;font-size:9px;font-weight:850;border-radius:6px;padding:4px 7px;margin-top:7px;background:var(--panel2);color:var(--green)}
-    .category.Estudios{color:var(--blue)}.category.Personal{color:var(--purple)}.category.Basket{color:var(--green)}
-    .goal-card{margin-bottom:11px}
-    .goal-card h3{font-size:14px;margin-bottom:7px}
-    .goal-card p{font-size:11px;color:var(--muted);margin-bottom:12px}
-    .track{height:7px;background:#29342c;border-radius:20px;overflow:hidden}
-    .fill{height:100%;background:var(--green);border-radius:20px}
-    .goal-actions{display:flex;gap:8px;margin-top:12px}
-    .goal-actions button{flex:1}
-    .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:rgba(12,17,14,.96);backdrop-filter:blur(18px);border-top:1px solid var(--border);padding:9px 4px max(9px,env(safe-area-inset-bottom));display:flex;justify-content:center}
-    .nav-inner{width:100%;max-width:650px;display:flex;justify-content:space-around}
-    .nav-btn{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:55px;min-height:48px}
-    .nav-btn .ico{font-size:19px}
-    .nav-btn.active{color:var(--green)}
-    .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--green);color:#10170c;padding:12px 18px;border-radius:12px;font-size:12px;font-weight:850;display:none;z-index:10;white-space:nowrap}
-    @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.app{padding:17px 14px}.day{min-height:70px}.day .number{font-size:16px}.weekdays{gap:4px}.nav-btn{min-width:48px;font-size:9px}}
+    .day{min-width:0;min-height:75px;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:13px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+    .day .letter{font-size:9px;color:var(--muted);font-weight:850}.day .number{font-size:16px;font-weight:850}.day .dot{width:5px;height:5px;border-radius:50%;background:transparent}
+    .day.has-events .dot{background:var(--green)}.day.selected{background:var(--green);border-color:var(--green);color:#10170c}.day.selected .letter{color:#34452a}.day.selected .dot{background:#10170c}
+    .agenda-date{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 12px}
+    .agenda-date h2{font-size:17px}
+    .event{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--border)}
+    .event:last-child{border-bottom:0}.event-time{font-size:10px;color:var(--muted);width:48px;flex-shrink:0;padding-top:3px}
+    .event-bar{width:3px;min-height:42px;border-radius:5px;flex-shrink:0}.event-main{flex:1;min-width:0}
+    .event-main strong{display:block;font-size:12px;overflow-wrap:anywhere}.event-main p{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4}
+    .event-actions{display:flex;gap:3px}.done .event-main strong{text-decoration:line-through;color:var(--muted)}
+    .category{display:inline-block;font-size:9px;font-weight:850;border-radius:6px;padding:4px 7px;margin-top:6px;background:var(--panel2);color:var(--green)}
+    .category.Estudios{color:var(--blue)}.category.Personal{color:var(--purple)}
+    .goal-card{margin-bottom:10px}.goal-card h3{margin-bottom:6px}.goal-card p{font-size:10px;color:var(--muted);margin-bottom:11px}
+    .track{height:7px;background:#29342c;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--green);border-radius:20px}
+    .goal-actions{display:flex;gap:7px;margin-top:12px}.goal-actions button{flex:1}
+    .analysis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .analysis-stat{padding:13px;background:var(--panel2);border-radius:12px}.analysis-stat strong{font-size:21px;display:block}.analysis-stat span{font-size:10px;color:var(--muted)}
+    .shooting-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}
+    .shooting-row:last-child{border:0}.shooting-row span{color:var(--muted)}.shooting-row strong{font-variant-numeric:tabular-nums}
+    .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:rgba(12,17,14,.96);backdrop-filter:blur(18px);border-top:1px solid var(--border);padding:8px 4px max(8px,env(safe-area-inset-bottom))}
+    .nav-inner{width:100%;max-width:670px;display:flex;justify-content:space-around}
+    .nav-btn{min-width:51px;min-height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:var(--muted);font-size:9px;font-weight:700}
+    .nav-btn .ico{font-size:18px}.nav-btn.active{color:var(--green)}
+    .toast{position:fixed;left:50%;bottom:calc(83px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;max-width:calc(100vw - 30px);display:none;background:var(--green);color:#10170c;padding:11px 16px;border-radius:11px;font-size:11px;font-weight:850;box-shadow:0 8px 30px #0008}
+    .modal-backdrop{position:fixed;inset:0;z-index:20;background:#0009;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{width:min(420px,100%);background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px}
+    .modal h2{margin-bottom:8px}.modal p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:16px}
+    .modal-actions{display:flex;gap:8px}.modal-actions>*{flex:1}
+    .muted{color:var(--muted)}
+    @media(max-width:680px){.app{padding:16px 13px 24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}.shot-grid{gap:6px}.shot{padding:8px}.shot input{font-size:13px}.record-grid{gap:6px}.record{padding:10px}.record strong{font-size:19px}}
+    @media(max-width:390px){.day{min-height:67px}.day .number{font-size:14px}.weekdays{gap:3px}.nav-btn{min-width:45px;font-size:8px}.weekbar strong{font-size:14px}.shot b{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <div class="brand"><div class="logo">B</div>BJ <span>HUB</span></div>
-    <div class="avatar">J</div>
+    <div class="brand"><div class="logo">B</div>BJ <em>HUB</em></div>
+    <div class="top-actions"><div class="avatar" aria-label="Perfil">J</div></div>
   </header>
 
   <main>
-    <!-- INICIO -->
     <section class="page active" id="home">
       <div class="eyebrow">PLAYER DASHBOARD</div>
       <h1>Tu juego. Tus números.</h1>
-      <p class="sub">Tu espacio para mejorar dentro y fuera de la pista.</p>
+      <p class="sub">Tu espacio para seguir mejorando dentro y fuera de la pista.</p>
       <div class="hero">
-        <div class="eyebrow">THE GRIND NEVER STOPS</div>
+        <div class="eyebrow">WORK IN SILENCE</div>
         <h2>Un partido más.<br>Un nivel más.</h2>
-        <p>Organiza tu semana, registra tus partidos y sigue tu evolución.</p>
-        <button class="primary" onclick="showPage('agenda')">Ver mi semana ↗</button>
+        <p>Registra cada partido y convierte tu progreso en datos.</p>
+        <button class="primary" type="button" onclick="showPage('basket')">Registrar partido ↗</button>
       </div>
-      <div class="section-head"><h2>Resumen de temporada</h2><small id="gameCount">0 partidos</small></div>
+      <div class="toolbar">
+        <div><h2>Resumen</h2><p class="sub" style="font-size:10px;margin-top:3px">Estadísticas según temporada</p></div>
+        <select id="seasonFilter" aria-label="Filtrar por temporada" onchange="setSeasonFilter(this.value)"><option value="all">Todas</option></select>
+      </div>
       <div class="stats">
-        <div class="stat"><div class="symbol">🏀</div><strong id="points">0</strong><small>Puntos totales</small></div>
-        <div class="stat"><div class="symbol">💪</div><strong id="rebounds">0</strong><small>Rebotes</small></div>
-        <div class="stat"><div class="symbol">🎯</div><strong id="assists">0</strong><small>Asistencias</small></div>
-        <div class="stat"><div class="symbol">⚡</div><strong id="average">0</strong><small>Pts / partido</small></div>
+        <div class="stat"><span class="label">PUNTOS / PARTIDO</span><strong id="ppg">0</strong><small id="pointsTotal">0 puntos en total</small></div>
+        <div class="stat"><span class="label">REBOTES / PARTIDO</span><strong id="rpg">0</strong><small id="reboundsTotal">0 rebotes en total</small></div>
+        <div class="stat"><span class="label">ASISTENCIAS / PARTIDO</span><strong id="apg">0</strong><small id="assistsTotal">0 asistencias en total</small></div>
+        <div class="stat"><span class="label">% TIRO DE CAMPO</span><strong id="fgPct">—</strong><small id="fgCount">Sin datos de tiro</small></div>
       </div>
-      <div class="section-head"><h2>Rendimiento</h2><small>Puntos por partido</small></div>
-      <div class="card">
-        <div class="chart" id="chart"></div>
-        <div class="chart-labels"><span>Partidos anteriores</span><span>Últimos partidos</span></div>
+      <div class="section-head"><h2>Evolución de puntos</h2><small id="chartCaption">Últimos partidos</small></div>
+      <div class="card"><div class="chart" id="chart" aria-label="Gráfico de puntos por partido"></div></div>
+      <div class="section-head"><h2>Récords personales</h2><small>En la selección actual</small></div>
+      <div class="record-grid">
+        <div class="record"><strong id="recordPoints">0</strong><span>Más puntos</span></div>
+        <div class="record"><strong id="recordRebounds">0</strong><span>Más rebotes</span></div>
+        <div class="record"><strong id="recordAssists">0</strong><span>Más asistencias</span></div>
       </div>
-      <div class="section-head"><h2>Próximas actividades</h2><small>Tu agenda</small></div>
-      <div class="card" id="upcoming"></div>
-      <div class="section-head"><h2>Últimos partidos</h2></div>
-      <div class="card" id="recent"></div>
-    </section>
-
-    <!-- BASKET -->
-    <section class="page" id="basket">
-      <div class="eyebrow">BASKETBALL</div>
-      <h1 class="page-title">Tus partidos</h1>
-      <p class="sub">Registra tus estadísticas después de cada partido.</p>
-      <div class="card" style="margin-top:20px">
-        <h2>Nuevo partido</h2>
-        <form id="gameForm">
-          <div class="field"><label for="opponent">Rival</label><input id="opponent" placeholder="Ej. Joventut" required></div>
-          <div class="form-grid">
-            <div class="field"><label for="gameDate">Fecha</label><input id="gameDate" type="date" required></div>
-            <div class="field"><label for="result">Puntos del equipo</label><input id="result" type="number" min="0" placeholder="Ej. 65"></div>
-            <div class="field"><label for="pointsInput">Tus puntos</label><input id="pointsInput" type="number" min="0" value="0"></div>
-            <div class="field"><label for="reboundsInput">Rebotes</label><input id="reboundsInput" type="number" min="0" value="0"></div>
-            <div class="field"><label for="assistsInput">Asistencias</label><input id="assistsInput" type="number" min="0" value="0"></div>
-            <div class="field"><label for="stealsInput">Robos</label><input id="stealsInput" type="number" min="0" value="0"></div>
-          </div>
-          <button class="primary" style="width:100%;margin-top:5px" type="submit">Guardar partido</button>
-        </form>
-      </div>
-      <div class="section-head"><h2>Historial completo</h2></div>
-      <div class="card" id="allGames"></div>
-    </section>
-
-    <!-- AGENDA -->
-    <section class="page" id="agenda">
-      <div class="eyebrow">WEEK PLANNER</div>
-      <h1 class="page-title">Tu semana.</h1>
-      <p class="sub">Organiza tus entrenamientos, estudios y tiempo libre.</p>
-
-      <div class="weekbar">
-        <strong id="weekLabel">Esta semana</strong>
-        <div class="arrows">
-          <button class="arrow" onclick="changeWeek(-1)" aria-label="Semana anterior">‹</button>
-          <button class="arrow" onclick="changeWeek(1)" aria-label="Semana siguiente">›</button>
+      <div class="grid-2">
+        <div>
+          <div class="section-head"><h2>Últimos partidos</h2><small id="gameCount">0 partidos</small></div>
+          <div class="card" id="recentGames"></div>
+        </div>
+        <div>
+          <div class="section-head"><h2>Próximas actividades</h2></div>
+          <div class="card" id="upcoming"></div>
         </div>
       </div>
+    </section>
+
+    <section class="page" id="basket">
+      <div class="eyebrow">BASKETBALL</div><h1 class="page-title">Tus partidos.</h1>
+      <p class="sub">Guarda el partido y tus estadísticas individuales.</p>
+      <div class="card" id="gameFormCard" style="margin-top:18px">
+        <h2 id="gameFormTitle">Nuevo partido</h2>
+        <p class="form-hint">Los campos de tiro son opcionales. Déjalos vacíos si no tienes esos datos.</p>
+        <form id="gameForm">
+          <div class="form-grid">
+            <div class="field"><label for="opponent">Rival</label><input id="opponent" maxlength="60" placeholder="Ej. Joventut" required></div>
+            <div class="field"><label for="gameDate">Fecha</label><input id="gameDate" type="date" required></div>
+            <div class="field"><label for="seasonInput">Temporada</label><input id="seasonInput" maxlength="20" placeholder="2026/27" required></div>
+            <div class="field"><label for="minutesInput">Minutos jugados</label><input id="minutesInput" type="number" min="0" max="60" step="1" placeholder="Ej. 24"></div>
+            <div class="field"><label for="teamScore">Puntos de tu equipo</label><input id="teamScore" type="number" min="0" max="300" placeholder="Ej. 65"></div>
+            <div class="field"><label for="opponentScore">Puntos del rival</label><input id="opponentScore" type="number" min="0" max="300" placeholder="Ej. 58"></div>
+            <div class="field"><label for="pointsInput">Tus puntos</label><input id="pointsInput" type="number" min="0" max="150" value="0" required></div>
+            <div class="field"><label for="reboundsInput">Rebotes</label><input id="reboundsInput" type="number" min="0" max="100" value="0" required></div>
+            <div class="field"><label for="assistsInput">Asistencias</label><input id="assistsInput" type="number" min="0" max="100" value="0" required></div>
+            <div class="field"><label for="stealsInput">Robos</label><input id="stealsInput" type="number" min="0" max="50" value="0" required></div>
+            <div class="field"><label for="blocksInput">Tapones</label><input id="blocksInput" type="number" min="0" max="50" value="0" required></div>
+            <div class="field"><label for="turnoversInput">Pérdidas</label><input id="turnoversInput" type="number" min="0" max="50" value="0" required></div>
+          </div>
+          <div class="subsection">Tiro · convertidos / intentados</div>
+          <div class="shot-grid">
+            <div class="shot"><b>2 PUNTOS</b><div class="pair"><input id="twoMade" type="number" min="0" max="100" placeholder="0" aria-label="Dobles convertidos"><span>/</span><input id="twoAtt" type="number" min="0" max="100" placeholder="0" aria-label="Dobles intentados"></div></div>
+            <div class="shot"><b>3 PUNTOS</b><div class="pair"><input id="threeMade" type="number" min="0" max="100" placeholder="0" aria-label="Triples convertidos"><span>/</span><input id="threeAtt" type="number" min="0" max="100" placeholder="0" aria-label="Triples intentados"></div></div>
+            <div class="shot"><b>TIROS LIBRES</b><div class="pair"><input id="ftMade" type="number" min="0" max="100" placeholder="0" aria-label="Tiros libres convertidos"><span>/</span><input id="ftAtt" type="number" min="0" max="100" placeholder="0" aria-label="Tiros libres intentados"></div></div>
+          </div>
+          <p class="form-hint">Ejemplo: 4 / 8 significa 4 tiros convertidos de 8 intentos. No hace falta rellenarlo todo.</p>
+          <div class="field"><label for="gameNotes">Notas (opcional)</label><textarea id="gameNotes" maxlength="300" placeholder="Sensaciones, detalles del partido..."></textarea></div>
+          <div class="form-actions"><button class="primary" id="saveGameBtn" type="submit">Guardar partido</button><button class="secondary" id="cancelEditBtn" type="button" onclick="cancelGameEdit()" hidden>Cancelar</button></div>
+        </form>
+      </div>
+      <div class="section-head"><h2>Historial</h2><small id="historyCount">0 partidos</small></div>
+      <div class="card table-list" id="allGames"></div>
+    </section>
+
+    <section class="page" id="agenda">
+      <div class="eyebrow">WEEK PLANNER</div><h1 class="page-title">Tu semana.</h1>
+      <p class="sub">Entrenamientos, estudios y tiempo libre, en un solo sitio.</p>
+      <div class="weekbar"><strong id="weekLabel">Esta semana</strong><div class="arrows"><button class="arrow" type="button" onclick="changeWeek(-1)" aria-label="Semana anterior">‹</button><button class="arrow" type="button" onclick="changeWeek(1)" aria-label="Semana siguiente">›</button></div></div>
       <div class="weekdays" id="weekDays"></div>
-
-      <div class="agenda-date">
-        <h2 id="selectedDateLabel">Lunes</h2>
-        <button class="secondary" onclick="openTaskForm()">＋ Añadir</button>
-      </div>
-
-      <div class="card" id="dayEvents">
-        <div class="empty">Todavía no tienes actividades para este día.</div>
-      </div>
-
-      <div class="section-head"><h2>Añadir actividad</h2><small>Planifica tu día</small></div>
+      <div class="agenda-date"><h2 id="selectedDateLabel">Hoy</h2><button class="secondary" type="button" onclick="openTaskForm()">＋ Añadir</button></div>
+      <div class="card" id="dayEvents"></div>
+      <div class="section-head"><h2 id="taskFormTitle">Añadir actividad</h2><small>Agenda personal</small></div>
       <div class="card" id="taskFormCard">
         <form id="taskForm">
-          <div class="field">
-            <label for="taskTitle">Nombre de la actividad</label>
-            <input id="taskTitle" placeholder="Ej. Entrenamiento de basket" required>
-          </div>
+          <div class="field"><label for="taskTitle">Actividad</label><input id="taskTitle" maxlength="80" placeholder="Ej. Entrenamiento de basket" required></div>
           <div class="form-grid">
             <div class="field"><label for="taskDate">Día</label><input id="taskDate" type="date" required></div>
             <div class="field"><label for="taskTime">Hora</label><input id="taskTime" type="time"></div>
-            <div class="field wide">
-              <label for="taskCategory">Categoría</label>
-              <select id="taskCategory">
-                <option>Basket</option><option>Estudios</option><option>Personal</option>
-              </select>
-            </div>
-            <div class="field wide">
-              <label for="taskDescription">Descripción (opcional)</label>
-              <textarea id="taskDescription" placeholder="Detalles de la actividad..."></textarea>
-            </div>
+            <div class="field wide"><label for="taskCategory">Categoría</label><select id="taskCategory"><option>Basket</option><option>Estudios</option><option>Personal</option></select></div>
+            <div class="field wide"><label for="taskDescription">Descripción (opcional)</label><textarea id="taskDescription" maxlength="250" placeholder="Detalles de la actividad..."></textarea></div>
           </div>
-          <button class="primary" type="submit" style="width:100%">Guardar actividad</button>
+          <div class="form-actions"><button class="primary" id="saveTaskBtn" type="submit">Guardar actividad</button><button class="secondary" id="cancelTaskBtn" type="button" onclick="cancelTaskEdit()" hidden>Cancelar</button></div>
         </form>
       </div>
     </section>
 
-    <!-- OBJETIVOS -->
     <section class="page" id="goals">
-      <div class="eyebrow">PROGRESS TRACKER</div>
-      <h1 class="page-title">Objetivos</h1>
-      <p class="sub">Pequeños avances. Grandes resultados.</p>
-      <div class="card" style="margin-top:20px">
+      <div class="eyebrow">PROGRESS TRACKER</div><h1 class="page-title">Objetivos.</h1>
+      <p class="sub">Marca metas pequeñas y sigue tu avance.</p>
+      <div class="card" style="margin-top:18px">
         <h2>Nuevo objetivo</h2>
-        <div class="field" style="margin-top:15px"><label for="goalName">Nombre del objetivo</label><input id="goalName" placeholder="Ej. Mejorar el tiro"></div>
-        <div class="field"><label for="goalTarget">Meta numérica</label><input id="goalTarget" type="number" min="1" placeholder="Ej. 20"></div>
-        <button class="primary" onclick="addGoal()">＋ Crear objetivo</button>
+        <div class="field" style="margin-top:14px"><label for="goalName">Nombre</label><input id="goalName" maxlength="70" placeholder="Ej. Mejorar el tiro"></div>
+        <div class="field"><label for="goalTarget">Meta numérica</label><input id="goalTarget" type="number" min="1" max="100000" placeholder="Ej. 20"></div>
+        <button class="primary" type="button" onclick="addGoal()">＋ Crear objetivo</button>
       </div>
-      <div class="section-head"><h2>Mis objetivos</h2></div>
+      <div class="section-head"><h2>Mis objetivos</h2><small id="goalCount">0 objetivos</small></div>
       <div id="goalList"></div>
     </section>
 
-    <!-- ANALISIS -->
     <section class="page" id="analysis">
-      <div class="eyebrow">BJ PERFORMANCE</div>
-      <h1 class="page-title">Tu análisis.</h1>
-      <p class="sub">Una visión de tu rendimiento durante la temporada.</p>
-      <div class="card" style="margin-top:20px">
-        <div class="eyebrow">SEASON REPORT</div>
-        <h2 style="font-size:22px;margin:10px 0">Tu rendimiento</h2>
-        <p class="sub" id="analysisText">Registra partidos para generar tu análisis.</p>
-      </div>
-      <div class="section-head"><h2>Medias por partido</h2></div>
-      <div class="stats">
-        <div class="stat"><strong id="avgReb">0</strong><small>Rebotes</small></div>
-        <div class="stat"><strong id="avgAst">0</strong><small>Asistencias</small></div>
-        <div class="stat"><strong id="avgStl">0</strong><small>Robos</small></div>
-        <div class="stat"><strong id="totalGames">0</strong><small>Partidos</small></div>
-      </div>
-      <div class="section-head"><h2>Tus datos</h2></div>
+      <div class="eyebrow">BJ PERFORMANCE</div><h1 class="page-title">Tu análisis.</h1>
+      <p class="sub">Lo que mejora se puede medir.</p>
+      <div class="toolbar"><div><h2>Informe de temporada</h2><p class="sub" style="font-size:10px;margin-top:3px">Usa el mismo filtro que en Inicio</p></div><select id="analysisSeasonFilter" aria-label="Temporada del análisis" onchange="setSeasonFilter(this.value)"><option value="all">Todas</option></select></div>
       <div class="card">
-        <p class="sub" style="margin-bottom:13px">Puedes guardar una copia de tus partidos, agenda y objetivos.</p>
-        <button class="secondary" onclick="exportData()">↓ Exportar datos</button>
-        <button class="secondary" onclick="$('importFile').click()">↑ Importar copia</button>
-        <input id="importFile" type="file" accept="application/json" hidden>
-        <p style="margin-top:18px"><button class="secondary danger" onclick="resetData()">Borrar todos mis datos</button></p>
+        <div class="eyebrow">RESUMEN</div><h2 style="font-size:20px;margin:8px 0" id="analysisHeadline">Empieza tu registro</h2>
+        <p class="sub" id="analysisText">Registra partidos para generar tu análisis.</p>
+        <div class="analysis-grid" style="margin-top:16px">
+          <div class="analysis-stat"><strong id="winRate">—</strong><span>Victorias</span></div>
+          <div class="analysis-stat"><strong id="avgMinutes">—</strong><span>Minutos / partido</span></div>
+          <div class="analysis-stat"><strong id="avgTurnovers">—</strong><span>Pérdidas / partido</span></div>
+        </div>
+      </div>
+      <div class="section-head"><h2>Porcentajes de tiro</h2><small>Solo partidos con datos</small></div>
+      <div class="card">
+        <div class="shooting-row"><span>2 puntos</span><strong id="twoPct">—</strong></div>
+        <div class="shooting-row"><span>3 puntos</span><strong id="threePct">—</strong></div>
+        <div class="shooting-row"><span>Tiros libres</span><strong id="ftPct">—</strong></div>
+        <div class="shooting-row"><span>Tiro de campo total</span><strong id="allFgPct">—</strong></div>
+      </div>
+      <div class="section-head"><h2>Otros promedios</h2></div>
+      <div class="stats">
+        <div class="stat"><span class="label">ROBOS</span><strong id="avgSteals">0</strong><small>Por partido</small></div>
+        <div class="stat"><span class="label">TAPONES</span><strong id="avgBlocks">0</strong><small>Por partido</small></div>
+        <div class="stat"><span class="label">PÉRDIDAS</span><strong id="avgTurnoversCard">0</strong><small>Por partido</small></div>
+        <div class="stat"><span class="label">PARTIDOS</span><strong id="totalGames">0</strong><small>Registrados</small></div>
+      </div>
+      <div class="section-head"><h2>Copias de seguridad</h2></div>
+      <div class="card">
+        <p class="sub" style="margin-bottom:13px">Tus datos se guardan en este dispositivo. Exporta una copia para conservarlos o pasarlos a otro móvil.</p>
+        <div class="form-actions"><button class="secondary" type="button" onclick="exportData()">↓ Exportar copia</button><button class="secondary" type="button" onclick="$('importFile').click()">↑ Importar copia</button></div>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+        <p class="form-hint" style="margin-top:14px">La importación sustituye los datos actuales por los de la copia elegida.</p>
+        <button class="danger-btn" type="button" onclick="confirmReset()">Borrar todos los datos</button>
       </div>
     </section>
   </main>
 </div>
 
-<nav class="bottom-nav">
-  <div class="nav-inner">
-    <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Inicio</button>
-    <button class="nav-btn" data-page="basket" onclick="showPage('basket')"><span class="ico">🏀</span>Basket</button>
-    <button class="nav-btn" data-page="agenda" onclick="showPage('agenda')"><span class="ico">▦</span>Agenda</button>
-    <button class="nav-btn" data-page="goals" onclick="showPage('goals')"><span class="ico">◎</span>Objetivos</button>
-    <button class="nav-btn" data-page="analysis" onclick="showPage('analysis')"><span class="ico">✦</span>Análisis</button>
+<nav class="bottom-nav" aria-label="Navegación principal"><div class="nav-inner">
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Inicio</button>
+  <button class="nav-btn" data-page="basket" onclick="showPage('basket')"><span class="ico">◉</span>Basket</button>
+  <button class="nav-btn" data-page="agenda" onclick="showPage('agenda')"><span class="ico">▦</span>Agenda</button>
+  <button class="nav-btn" data-page="goals" onclick="showPage('goals')"><span class="ico">◎</span>Objetivos</button>
+  <button class="nav-btn" data-page="analysis" onclick="showPage('analysis')"><span class="ico">⌁</span>Análisis</button>
+</div></nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" role="presentation">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Confirmar acción</h2><p id="modalMessage"></p>
+    <div class="modal-actions"><button class="secondary" id="modalCancel" type="button">Cancelar</button><button class="danger-btn" id="modalConfirm" type="button">Confirmar</button></div>
   </div>
-</nav>
-<div class="toast" id="toast"></div>
+</div>
 
 <script>
+'use strict';
 const $ = id => document.getElementById(id);
-const read = (key, fallback) => {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-  catch { return fallback; }
-};
-let games = read('bj_games', []);
-let goals = read('bj_goals', []);
-let tasks = read('bj_tasks', []);
-let selectedDate = dateKey(new Date());
-let weekOffset = 0;
+const STORAGE_KEYS = {games:'bj_games',goals:'bj_goals',tasks:'bj_tasks'};
+const todayKey = () => dateKey(new Date());
+const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `bj-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
-function dateKey(date) {
-  const d = new Date(date);
+function readArray(key){
+  try{const value=JSON.parse(localStorage.getItem(key));return Array.isArray(value)?value:[];}catch{return [];}
+}
+function dateKey(value){
+  const d=value instanceof Date?new Date(value):new Date(`${value}T12:00:00`);
+  if(Number.isNaN(d.getTime()))return todayKeyFallback();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-function fromKey(key) {
-  const [y,m,d] = key.split('-').map(Number);
-  return new Date(y,m-1,d);
+function todayKeyFallback(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function fromKey(key){const [y,m,d]=String(key||todayKey()).split('-').map(Number);return new Date(y,m-1,d,12);}
+function addDays(date,amount){const d=new Date(date);d.setDate(d.getDate()+amount);return d;}
+function mondayOf(date){const d=new Date(date);d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d;}
+function dayOrdinal(key){const [y,m,d]=key.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/86400000);}
+function seasonForDate(key){
+  const d=fromKey(key),year=d.getFullYear(),start=d.getMonth()>=7?year:year-1;
+  return `${start}/${String(start+1).slice(-2)}`;
 }
-function addDays(date, amount) {
-  const d = new Date(date);
-  d.setDate(d.getDate()+amount);
-  return d;
+function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function number(value){const n=Number(value);return Number.isFinite(n)&&n>=0?n:0;}
+function dateText(key,options={weekday:'long',day:'numeric',month:'long'}){return new Intl.DateTimeFormat('es-ES',options).format(fromKey(key));}
+function toast(message){
+  const el=$('toast');el.textContent=message;el.style.display='block';
+  clearTimeout(toast.timer);toast.timer=setTimeout(()=>{el.style.display='none';},2400);
 }
-function mondayOf(date) {
-  const d = new Date(date);
-  d.setHours(0,0,0,0);
-  d.setDate(d.getDate() - ((d.getDay()+6)%7));
-  return d;
+function save(){
+  try{
+    localStorage.setItem(STORAGE_KEYS.games,JSON.stringify(games));
+    localStorage.setItem(STORAGE_KEYS.goals,JSON.stringify(goals));
+    localStorage.setItem(STORAGE_KEYS.tasks,JSON.stringify(tasks));
+    return true;
+  }catch(error){toast('No se pudieron guardar los datos. Exporta una copia.');return false;}
 }
-function save() {
-  localStorage.setItem('bj_games',JSON.stringify(games));
-  localStorage.setItem('bj_goals',JSON.stringify(goals));
-  localStorage.setItem('bj_tasks',JSON.stringify(tasks));
+function safeId(value){const id=String(value||'');return /^[a-zA-Z0-9_-]{1,80}$/.test(id)?id:uid();}
+function normalizeGame(g){
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(g.date||'')?g.date:todayKey();
+  const oldTeam=g.teamScore??g.result??'';
+  const shotFields=['twoMade','twoAtt','threeMade','threeAtt','ftMade','ftAtt'];
+  const hasShotFields=typeof g.shotTracked==='boolean'?g.shotTracked:shotFields.some(k=>g[k]!==undefined&&g[k]!==null&&g[k]!=='');
+  return {
+    id:safeId(g.id),opponent:String(g.opponent||'Rival').slice(0,60),date,
+    season:String(g.season||seasonForDate(date)).slice(0,20),
+    teamScore:oldTeam===''? '':number(oldTeam),
+    opponentScore:g.opponentScore===''||g.opponentScore==null?'':number(g.opponentScore),
+    points:number(g.points),rebounds:number(g.rebounds),assists:number(g.assists),
+    steals:number(g.steals),blocks:number(g.blocks),turnovers:number(g.turnovers),
+    minutes:number(g.minutes),twoMade:number(g.twoMade),twoAtt:number(g.twoAtt),
+    threeMade:number(g.threeMade),threeAtt:number(g.threeAtt),ftMade:number(g.ftMade),ftAtt:number(g.ftAtt),
+    shotTracked:hasShotFields,notes:String(g.notes||'').slice(0,300)
+  };
 }
-function safe(value) {
-  return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function normalizeGoal(g){return {id:safeId(g.id),name:String(g.name||'Objetivo').slice(0,70),target:Math.max(1,number(g.target)||1),progress:Math.min(Math.max(0,number(g.progress)),Math.max(1,number(g.target)||1))};}
+function normalizeTask(t){return {id:safeId(t.id),title:String(t.title||'Actividad').slice(0,80),date:/^\d{4}-\d{2}-\d{2}$/.test(t.date||'')?t.date:todayKey(),time:/^\d{2}:\d{2}$/.test(t.time||'')?t.time:'',category:['Basket','Estudios','Personal'].includes(t.category)?t.category:'Personal',description:String(t.description||'').slice(0,250),done:Boolean(t.done)};}
+
+let games=readArray(STORAGE_KEYS.games).map(normalizeGame);
+let goals=readArray(STORAGE_KEYS.goals).map(normalizeGoal);
+let tasks=readArray(STORAGE_KEYS.tasks).map(normalizeTask);
+let seasonFilter='all',selectedDate=todayKey(),weekOffset=0,editingGameId=null,editingTaskId=null;
+let modalAction=null;
+
+function showPage(page){
+  const target=$(page);if(!target)return;
+  document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===page));
+  document.querySelectorAll('.nav-btn').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
+  render();window.scrollTo({top:0,behavior:'smooth'});
 }
-function toast(message) {
-  $('toast').textContent=message;
-  $('toast').style.display='block';
-  clearTimeout(toast.timer);
-  toast.timer=setTimeout(()=>$('toast').style.display='none',2200);
+function selectedGames(){return seasonFilter==='all'?games:[...games].filter(g=>g.season===seasonFilter);}
+function sum(list,key){return list.reduce((total,item)=>total+number(item[key]),0);}
+function average(list,key){return list.length?(sum(list,key)/list.length).toFixed(1):'0.0';}
+function percent(made,attempts){return attempts>0?`${(made/attempts*100).toFixed(1)}%`:'—';}
+function shootingStats(list,madeKey,attemptKey){
+  const included=list.filter(g=>g.shotTracked);
+  return {made:sum(included,madeKey),attempts:sum(included,attemptKey),games:included.length};
 }
-function showPage(page) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  $(page).classList.add('active');
-  document.querySelector(`[data-page="${page}"]`).classList.add('active');
-  render();
-  window.scrollTo({top:0,behavior:'smooth'});
+function fieldGoalStats(list){
+  const two=shootingStats(list,'twoMade','twoAtt'),three=shootingStats(list,'threeMade','threeAtt');
+  return {made:two.made+three.made,attempts:two.attempts+three.attempts,games:list.filter(g=>g.shotTracked).length};
 }
-function sum(key) { return games.reduce((n,g)=>n+Number(g[key]||0),0); }
-function avg(key) { return games.length?(sum(key)/games.length).toFixed(1):'0'; }
-function dateText(key, options={weekday:'long',day:'numeric',month:'long'}) {
-  return new Intl.DateTimeFormat('es-ES',options).format(fromKey(key));
+function gameOutcome(g){
+  if(g.teamScore===''||g.opponentScore==='')return '';
+  return Number(g.teamScore)>Number(g.opponentScore)?'W':Number(g.teamScore)<Number(g.opponentScore)?'L':'D';
+}
+function seasonOptions(){
+  const values=[...new Set([...games.map(g=>g.season),seasonForDate(todayKey())])].filter(Boolean).sort((a,b)=>b.localeCompare(a));
+  const options=[{value:'all',label:'Todas'} ,...values.map(v=>({value:v,label:v}))];
+  ['seasonFilter','analysisSeasonFilter'].forEach(id=>{
+    const el=$(id);if(!el)return;el.innerHTML=options.map(o=>`<option value="${safe(o.value)}">${safe(o.label)}</option>`).join('');
+    el.value=options.some(o=>o.value===seasonFilter)?seasonFilter:'all';
+  });
+}
+function setSeasonFilter(value){seasonFilter=value;render();}
+function render(){
+  seasonOptions();renderDashboard();renderGames();renderAgenda();renderGoals();renderAnalysis();
 }
 
-/* AGENDA SEMANAL */
-function changeWeek(amount) {
-  weekOffset += amount;
-  selectedDate = dateKey(addDays(mondayOf(new Date()),weekOffset*7));
-  renderAgenda();
+/* DASHBOARD */
+function renderDashboard(){
+  const list=selectedGames(),fg=fieldGoalStats(list);
+  $('ppg').textContent=average(list,'points');$('rpg').textContent=average(list,'rebounds');$('apg').textContent=average(list,'assists');
+  $('pointsTotal').textContent=`${sum(list,'points')} puntos en total`;
+  $('reboundsTotal').textContent=`${sum(list,'rebounds')} rebotes en total`;
+  $('assistsTotal').textContent=`${sum(list,'assists')} asistencias en total`;
+  $('fgPct').textContent=percent(fg.made,fg.attempts);
+  $('fgCount').textContent=fg.attempts?`${fg.made} de ${fg.attempts} tiros`:'Sin datos de tiro';
+  const highest=(key)=>list.length?Math.max(...list.map(g=>number(g[key]))):0;
+  $('recordPoints').textContent=highest('points');$('recordRebounds').textContent=highest('rebounds');$('recordAssists').textContent=highest('assists');
+  $('gameCount').textContent=`${list.length} partidos`;$('chartCaption').textContent=list.length?`${Math.min(8,list.length)} últimos partidos`:'Aún sin partidos';
+  renderChart(list);
+  const recent=[...list].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+  $('recentGames').innerHTML=recent.length?recent.map(gameSummaryHTML).join(''):'<div class="empty">Tu historial aparecerá aquí cuando registres el primer partido.</div>';
+  const today=todayKey(),upcoming=tasks.filter(t=>t.date>=today&&!t.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,4);
+  $('upcoming').innerHTML=upcoming.length?upcoming.map(t=>`<div class="match"><div><strong>${safe(t.title)}</strong><small>${dateText(t.date,{weekday:'short',day:'numeric',month:'short'})} · ${safe(t.time||'Sin hora')}</small></div><span class="tag">${safe(t.category)}</span></div>`).join(''):'<div class="empty">No tienes próximas actividades.</div>';
 }
-function selectDay(key) {
-  selectedDate=key;
-  renderAgenda();
-}
-function renderAgenda() {
-  const monday=addDays(mondayOf(new Date()),weekOffset*7);
-  const sunday=addDays(monday,6);
-  const fmt={day:'numeric',month:'short'};
-  $('weekLabel').textContent=`${dateText(dateKey(monday),fmt)} - ${dateText(dateKey(sunday),fmt)}`;
-
-  const names=['L','M','X','J','V','S','D'];
-  $('weekDays').innerHTML=Array.from({length:7},(_,i)=>{
-    const date=addDays(monday,i),key=dateKey(date);
-    const has=tasks.some(t=>t.date===key);
-    return `<button class="day ${key===selectedDate?'selected':''} ${has?'has-events':''}" onclick="selectDay('${key}')">
-      <span class="letter">${names[i]}</span><span class="number">${date.getDate()}</span><span class="dot"></span>
-    </button>`;
+function renderChart(list){
+  const data=[...list].sort((a,b)=>a.date.localeCompare(b.date)).slice(-8);
+  if(!data.length){$('chart').innerHTML='<div class="empty">El gráfico aparecerá al guardar partidos.</div>';return;}
+  const max=Math.max(1,...data.map(g=>number(g.points)));
+  $('chart').innerHTML=data.map(g=>{
+    const h=Math.max(3,number(g.points)/max*100);
+    return `<div class="bar-wrap" title="${safe(g.opponent)}: ${number(g.points)} puntos"><span class="bar-value">${number(g.points)}</span><div class="bar" style="height:${h}%"></div><span class="bar-date">${safe(g.date.slice(5).replace('-','/'))}</span></div>`;
   }).join('');
-
-  $('selectedDateLabel').textContent=dateText(selectedDate);
-  const todays=tasks.filter(t=>t.date===selectedDate).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-  $('dayEvents').innerHTML=todays.length?todays.map(t=>{
-    const i=tasks.indexOf(t);
-    const color=t.category==='Basket'?'var(--green)':t.category==='Estudios'?'var(--blue)':'var(--purple)';
-    return `<div class="event ${t.done?'done':''}">
-      <div class="event-time">${safe(t.time||'Todo el día')}</div>
-      <div class="event-bar" style="background:${color}"></div>
-      <div class="event-main">
-        <strong>${safe(t.title)}</strong>
-        ${t.description?`<p>${safe(t.description)}</p>`:''}
-        <span class="category ${safe(t.category)}">${safe(t.category)}</span>
-      </div>
-      <div class="event-actions">
-        <button class="icon-btn" title="Completar" onclick="toggleTask(${i})">${t.done?'↶':'✓'}</button>
-        <button class="icon-btn" title="Eliminar" onclick="deleteTask(${i})">×</button>
-      </div>
-    </div>`;
-  }).join(''):'<div class="empty">No tienes actividades para este día.<br>Usa «Añadir actividad» para organizarlo.</div>';
 }
-function openTaskForm() {
-  $('taskDate').value=selectedDate;
-  $('taskTitle').focus();
+function gameSummaryHTML(g){
+  const outcome=gameOutcome(g),score=g.teamScore!==''&&g.opponentScore!==''?`${g.teamScore}–${g.opponentScore}`:g.teamScore!==''?String(g.teamScore):'—';
+  return `<div class="match"><div><strong>${safe(g.opponent)}</strong><small>${safe(g.date)} · ${g.points} pts · ${g.rebounds} reb · ${g.assists} ast</small></div><div style="text-align:right"><div class="match-score">${safe(score)}</div>${outcome?`<span class="tag ${outcome==='W'?'win':outcome==='L'?'loss':'draw'}">${outcome==='W'?'Victoria':outcome==='L'?'Derrota':'Empate'}</span>`:''}</div></div>`;
+}
+
+/* GAME FORM AND HISTORY */
+const gameFields=['opponent','gameDate','seasonInput','minutesInput','teamScore','opponentScore','pointsInput','reboundsInput','assistsInput','stealsInput','blocksInput','turnoversInput','twoMade','twoAtt','threeMade','threeAtt','ftMade','ftAtt','gameNotes'];
+function formNumber(id){const raw=$(id).value;return raw===''?0:number(raw);}
+function resetGameForm(){
+  $('gameForm').reset();$('gameDate').value=todayKey();$('seasonInput').value=seasonForDate(todayKey());
+  ['pointsInput','reboundsInput','assistsInput','stealsInput','blocksInput','turnoversInput'].forEach(id=>$(id).value=0);
+  editingGameId=null;$('gameFormTitle').textContent='Nuevo partido';$('saveGameBtn').textContent='Guardar partido';$('cancelEditBtn').hidden=true;
+}
+function validateShots(){
+  for(const [name,made,attempts] of [['Dobles','twoMade','twoAtt'],['Triples','threeMade','threeAtt'],['Tiros libres','ftMade','ftAtt']]){
+    const m=formNumber(made),a=formNumber(attempts);
+    if(m>a){toast(`${name}: los convertidos no pueden superar los intentados.`);return false;}
+  }
+  return true;
+}
+$('gameDate').addEventListener('change',()=>{if(!editingGameId)$('seasonInput').value=seasonForDate($('gameDate').value);});
+$('gameForm').addEventListener('submit',event=>{
+  event.preventDefault();if(!validateShots())return;
+  const shotIds=['twoMade','twoAtt','threeMade','threeAtt','ftMade','ftAtt'];
+  const shotTracked=shotIds.some(id=>$(id).value!=='');
+  const data={
+    id:editingGameId||uid(),opponent:$('opponent').value.trim(),date:$('gameDate').value,
+    season:$('seasonInput').value.trim(),minutes:formNumber('minutesInput'),
+    teamScore:$('teamScore').value===''?'':formNumber('teamScore'),
+    opponentScore:$('opponentScore').value===''?'':formNumber('opponentScore'),
+    points:formNumber('pointsInput'),rebounds:formNumber('reboundsInput'),assists:formNumber('assistsInput'),
+    steals:formNumber('stealsInput'),blocks:formNumber('blocksInput'),turnovers:formNumber('turnoversInput'),
+    twoMade:formNumber('twoMade'),twoAtt:formNumber('twoAtt'),threeMade:formNumber('threeMade'),threeAtt:formNumber('threeAtt'),
+    ftMade:formNumber('ftMade'),ftAtt:formNumber('ftAtt'),shotTracked,notes:$('gameNotes').value.trim()
+  };
+  if(!data.opponent||!data.date||!data.season){toast('Completa rival, fecha y temporada.');return;}
+  const index=games.findIndex(g=>g.id===data.id);
+  if(index>=0)games[index]=normalizeGame(data);else games.push(normalizeGame(data));
+  save();resetGameForm();render();toast(index>=0?'Partido actualizado':'Partido guardado');
+});
+function editGame(id){
+  const g=games.find(item=>item.id===id);if(!g)return;
+  editingGameId=id;
+  const values={opponent:g.opponent,gameDate:g.date,seasonInput:g.season,minutesInput:g.minutes||'',teamScore:g.teamScore,opponentScore:g.opponentScore,pointsInput:g.points,reboundsInput:g.rebounds,assistsInput:g.assists,stealsInput:g.steals,blocksInput:g.blocks,turnoversInput:g.turnovers,twoMade:g.shotTracked?g.twoMade:'',twoAtt:g.shotTracked?g.twoAtt:'',threeMade:g.shotTracked?g.threeMade:'',threeAtt:g.shotTracked?g.threeAtt:'',ftMade:g.shotTracked?g.ftMade:'',ftAtt:g.shotTracked?g.ftAtt:'',gameNotes:g.notes};
+  Object.entries(values).forEach(([id,value])=>$(id).value=value??'');
+  $('gameFormTitle').textContent='Editar partido';$('saveGameBtn').textContent='Guardar cambios';$('cancelEditBtn').hidden=false;
+  showPage('basket');$('gameFormCard')?.scrollIntoView?.({behavior:'smooth',block:'start'});
+}
+function cancelGameEdit(){resetGameForm();}
+function deleteGame(id){
+  openConfirm('Eliminar partido','Este partido se borrará del historial y de las estadísticas.',()=>{
+    games=games.filter(g=>g.id!==id);if(editingGameId===id)resetGameForm();save();render();toast('Partido eliminado');
+  });
+}
+function renderGames(){
+  const sorted=[...games].sort((a,b)=>b.date.localeCompare(a.date));
+  $('historyCount').textContent=`${games.length} partidos`;
+  $('allGames').innerHTML=sorted.length?sorted.map(g=>{
+    const outcome=gameOutcome(g),score=g.teamScore!==''&&g.opponentScore!==''?`${g.teamScore}–${g.opponentScore}`:g.teamScore!==''?String(g.teamScore):'—';
+    return `<div class="game-row"><div class="game-info"><strong>${safe(g.opponent)}</strong><small>${safe(g.date)} · ${safe(g.season)} · ${g.points} pts / ${g.rebounds} reb / ${g.assists} ast</small>${outcome?`<span class="tag ${outcome==='W'?'win':outcome==='L'?'loss':'draw'}" style="margin-top:6px">${outcome==='W'?'Victoria':outcome==='L'?'Derrota':'Empate'}</span>`:''}</div><div class="game-result"><strong>${safe(score)}</strong><small>MARCADOR</small></div><div class="row-actions"><button class="icon-button" type="button" title="Editar partido" aria-label="Editar partido contra ${safe(g.opponent)}" onclick="editGame('${g.id}')">✎</button><button class="icon-button" type="button" title="Eliminar partido" aria-label="Eliminar partido contra ${safe(g.opponent)}" onclick="deleteGame('${g.id}')">×</button></div></div>`;
+  }).join(''):'<div class="empty">Todavía no hay partidos. El primero que registres aparecerá aquí.</div>';
+}
+
+/* WEEKLY AGENDA */
+function changeWeek(amount){
+  weekOffset+=amount;selectedDate=dateKey(addDays(mondayOf(new Date()),weekOffset*7));renderAgenda();
+}
+function selectDay(key){selectedDate=key;renderAgenda();}
+function renderAgenda(){
+  const monday=addDays(mondayOf(new Date()),weekOffset*7),sunday=addDays(monday,6);
+  $('weekLabel').textContent=`${dateText(dateKey(monday),{day:'numeric',month:'short'})} – ${dateText(dateKey(sunday),{day:'numeric',month:'short'})}`;
+  const labels=['L','M','X','J','V','S','D'];
+  $('weekDays').innerHTML=Array.from({length:7},(_,i)=>{
+    const date=addDays(monday,i),key=dateKey(date),has=tasks.some(t=>t.date===key&&!t.done);
+    return `<button type="button" class="day ${key===selectedDate?'selected':''} ${has?'has-events':''}" onclick="selectDay('${key}')"><span class="letter">${labels[i]}</span><span class="number">${date.getDate()}</span><span class="dot"></span></button>`;
+  }).join('');
+  $('selectedDateLabel').textContent=dateText(selectedDate);
+  const list=tasks.filter(t=>t.date===selectedDate).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  $('dayEvents').innerHTML=list.length?list.map(t=>{
+    const color=t.category==='Basket'?'var(--green)':t.category==='Estudios'?'var(--blue)':'var(--purple)';
+    return `<div class="event ${t.done?'done':''}"><div class="event-time">${safe(t.time||'Sin hora')}</div><div class="event-bar" style="background:${color}"></div><div class="event-main"><strong>${safe(t.title)}</strong>${t.description?`<p>${safe(t.description)}</p>`:''}<span class="category ${safe(t.category)}">${safe(t.category)}</span></div><div class="event-actions"><button class="icon-button" type="button" title="Editar actividad" onclick="editTask('${t.id}')">✎</button><button class="icon-button" type="button" title="${t.done?'Reabrir':'Completar'} actividad" onclick="toggleTask('${t.id}')">${t.done?'↶':'✓'}</button><button class="icon-button" type="button" title="Eliminar actividad" onclick="deleteTask('${t.id}')">×</button></div></div>`;
+  }).join(''):'<div class="empty">No hay actividades para este día. Añade una y aparecerá aquí.</div>';
+}
+function openTaskForm(){
+  if(!editingTaskId)$('taskDate').value=selectedDate;
+  $('taskFormCard').scrollIntoView({behavior:'smooth',block:'center'});$('taskTitle').focus({preventScroll:true});
+}
+function resetTaskForm(){
+  $('taskForm').reset();editingTaskId=null;$('taskFormTitle').textContent='Añadir actividad';$('saveTaskBtn').textContent='Guardar actividad';$('cancelTaskBtn').hidden=true;$('taskDate').value=selectedDate;
+}
+$('taskForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const wasEditing=Boolean(editingTaskId);
+  const data={id:editingTaskId||uid(),title:$('taskTitle').value.trim(),date:$('taskDate').value,time:$('taskTime').value,category:$('taskCategory').value,description:$('taskDescription').value.trim(),done:false};
+  if(!data.title||!data.date){toast('Escribe una actividad y elige el día.');return;}
+  if(editingTaskId){const old=tasks.find(t=>t.id===editingTaskId);if(old)data.done=old.done;tasks=tasks.map(t=>t.id===editingTaskId?normalizeTask(data):t);}else tasks.push(normalizeTask(data));
+  selectedDate=data.date;weekOffset=Math.round((dayOrdinal(dateKey(mondayOf(fromKey(selectedDate))))-dayOrdinal(dateKey(mondayOf(new Date()))))/7);
+  save();resetTaskForm();render();toast(wasEditing?'Actividad actualizada':'Actividad guardada');
+});
+function editTask(id){
+  const t=tasks.find(item=>item.id===id);if(!t)return;editingTaskId=id;
+  $('taskTitle').value=t.title;$('taskDate').value=t.date;$('taskTime').value=t.time;$('taskCategory').value=t.category;$('taskDescription').value=t.description;
+  $('taskFormTitle').textContent='Editar actividad';$('saveTaskBtn').textContent='Guardar cambios';$('cancelTaskBtn').hidden=false;
   $('taskFormCard').scrollIntoView({behavior:'smooth',block:'center'});
 }
-$('taskForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  tasks.push({
-    title:$('taskTitle').value.trim(),
-    date:$('taskDate').value,
-    time:$('taskTime').value,
-    category:$('taskCategory').value,
-    description:$('taskDescription').value.trim(),
-    done:false
-  });
-  selectedDate=$('taskDate').value;
-  weekOffset=Math.round((mondayOf(fromKey(selectedDate))-mondayOf(new Date()))/604800000);
-  save();e.target.reset();$('taskDate').value=selectedDate;
-  render();toast('Actividad guardada');
-});
-function toggleTask(i) {
-  tasks[i].done=!tasks[i].done;save();render();
-}
-function deleteTask(i) {
-  if(confirm('¿Eliminar esta actividad?')){tasks.splice(i,1);save();render();}
-}
+function cancelTaskEdit(){resetTaskForm();renderAgenda();}
+function toggleTask(id){const t=tasks.find(item=>item.id===id);if(!t)return;t.done=!t.done;save();render();}
+function deleteTask(id){openConfirm('Eliminar actividad','Esta actividad se quitará de tu agenda.',()=>{tasks=tasks.filter(t=>t.id!==id);save();render();toast('Actividad eliminada');});}
 
-/* PARTIDOS */
-function gameHTML(g) {
-  return `<div class="match"><div><strong>${safe(g.opponent)}</strong><small>${safe(g.date)} · ${g.points} pts · ${g.rebounds} reb</small></div><div class="score">${g.result===''?'—':safe(g.result)}</div></div>`;
+/* GOALS */
+function addGoal(){
+  const name=$('goalName').value.trim(),target=number($('goalTarget').value);
+  if(!name||target<1){toast('Completa el nombre y la meta.');return;}
+  goals.push(normalizeGoal({name,target,progress:0}));$('goalName').value='';$('goalTarget').value='';save();renderGoals();toast('Objetivo creado');
 }
-$('gameForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  games.push({
-    opponent:$('opponent').value.trim(),date:$('gameDate').value,
-    result:$('result').value,points:Number($('pointsInput').value||0),
-    rebounds:Number($('reboundsInput').value||0),
-    assists:Number($('assistsInput').value||0),steals:Number($('stealsInput').value||0)
-  });
-  save();e.target.reset();
-  ['pointsInput','reboundsInput','assistsInput','stealsInput'].forEach(id=>$(id).value=0);
-  render();toast('Partido guardado');showPage('home');
-});
-function renderGames() {
-  $('recent').innerHTML=games.length?[...games].slice(-3).reverse().map(gameHTML).join(''):'<div class="empty">Todavía no hay partidos registrados.</div>';
-  $('allGames').innerHTML=games.length?[...games].reverse().map(gameHTML).join(''):'<div class="empty">Tu historial aparecerá aquí.</div>';
-  $('gameCount').textContent=`${games.length} partidos`;
+function progressGoal(id,delta){
+  const g=goals.find(item=>item.id===id);if(!g)return;g.progress=Math.min(g.target,Math.max(0,g.progress+delta));save();renderGoals();
 }
-
-/* GRAFICO */
-function renderChart() {
-  const data=games.slice(-7);
-  if(!data.length){$('chart').innerHTML='<div class="empty">Tu gráfico aparecerá cuando registres partidos.</div>';return;}
-  const max=Math.max(10,...data.map(g=>Number(g.points)));
-  const bars=data.map((g,i)=>{
-    const slot=100/data.length,x=i*slot+slot*.15,w=slot*.7;
-    const h=Number(g.points)/max*135;
-    return `<rect x="${x}" y="${145-h}" width="${w}" height="${h}" rx="2" fill="#b7ff5a"/>`;
-  }).join('');
-  $('chart').innerHTML=`<svg viewBox="0 0 100 150" preserveAspectRatio="none">
-    <line x1="0" y1="10" x2="100" y2="10" stroke="#29342c" stroke-dasharray="2 2"/>
-    <line x1="0" y1="75" x2="100" y2="75" stroke="#29342c" stroke-dasharray="2 2"/>
-    <line x1="0" y1="145" x2="100" y2="145" stroke="#29342c"/>
-    ${bars}</svg>`;
-}
-
-/* OBJETIVOS */
-function addGoal() {
-  const name=$('goalName').value.trim(),target=Number($('goalTarget').value);
-  if(!name||target<1)return toast('Completa los datos del objetivo');
-  goals.push({name,target,progress:0});
-  $('goalName').value='';$('goalTarget').value='';
-  save();render();toast('Objetivo creado');
-}
-function progressGoal(i) {
-  goals[i].progress=Math.min(goals[i].target,goals[i].progress+1);
-  save();render();
-}
-function deleteGoal(i) {
-  if(confirm('¿Eliminar este objetivo?')){goals.splice(i,1);save();render();}
-}
-function renderGoals() {
-  $('goalList').innerHTML=goals.length?goals.map((g,i)=>{
+function deleteGoal(id){openConfirm('Eliminar objetivo','Se eliminará este objetivo y su progreso.',()=>{goals=goals.filter(g=>g.id!==id);save();renderGoals();toast('Objetivo eliminado');});}
+function renderGoals(){
+  $('goalCount').textContent=`${goals.length} objetivos`;
+  $('goalList').innerHTML=goals.length?goals.map(g=>{
     const pct=Math.min(100,Math.round(g.progress/g.target*100));
-    return `<div class="card goal-card"><h3>${safe(g.name)}</h3>
-      <p>${g.progress} de ${g.target} completados</p>
-      <div class="track"><div class="fill" style="width:${pct}%"></div></div>
-      <div class="section-head" style="margin:9px 0 0"><small>Progreso</small><small style="color:var(--green)">${pct}%</small></div>
-      <div class="goal-actions"><button class="secondary" onclick="progressGoal(${i})">＋ Avanzar</button><button class="secondary" onclick="deleteGoal(${i})">Eliminar</button></div>
-    </div>`;
+    return `<div class="card goal-card"><h3>${safe(g.name)}</h3><p>${g.progress} de ${g.target} completados</p><div class="track"><div class="fill" style="width:${pct}%"></div></div><div class="section-head" style="margin:9px 0 0"><small>Progreso</small><small style="color:var(--green)">${pct}%</small></div><div class="goal-actions"><button class="secondary small-btn" type="button" onclick="progressGoal('${g.id}',1)">＋ Avanzar</button><button class="secondary small-btn" type="button" onclick="progressGoal('${g.id}',-1)">− Restar</button><button class="ghost small-btn" type="button" onclick="deleteGoal('${g.id}')">Eliminar</button></div></div>`;
   }).join(''):'<div class="card empty">Todavía no tienes objetivos. Crea uno para empezar.</div>';
 }
 
-/* INICIO Y ANALISIS */
-function renderUpcoming() {
-  const today=dateKey(new Date());
-  const next=tasks.filter(t=>t.date>=today&&!t.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,4);
-  $('upcoming').innerHTML=next.length?next.map(t=>`<div class="match"><div><strong>${safe(t.title)}</strong><small>${dateText(t.date,{weekday:'short',day:'numeric',month:'short'})} · ${safe(t.time||'Sin hora')}</small></div><span class="category ${safe(t.category)}">${safe(t.category)}</span></div>`).join(''):'<div class="empty">No tienes próximas actividades. Tu semana está libre.</div>';
-}
-function render() {
-  $('points').textContent=sum('points');
-  $('rebounds').textContent=sum('rebounds');
-  $('assists').textContent=sum('assists');
-  $('average').textContent=avg('points');
-  $('avgReb').textContent=avg('rebounds');
-  $('avgAst').textContent=avg('assists');
-  $('avgStl').textContent=avg('steals');
-  $('totalGames').textContent=games.length;
-  $('analysisText').textContent=games.length?
-    `Has jugado ${games.length} partidos. Promedias ${avg('points')} puntos, ${avg('rebounds')} rebotes y ${avg('assists')} asistencias por partido.`:
-    'Registra tu primer partido para empezar a analizar tus estadísticas.';
-  renderChart();renderGames();renderGoals();renderAgenda();renderUpcoming();
+/* ANALYSIS */
+function renderAnalysis(){
+  const list=selectedGames(),count=list.length,fg=fieldGoalStats(list),two=shootingStats(list,'twoMade','twoAtt'),three=shootingStats(list,'threeMade','threeAtt'),ft=shootingStats(list,'ftMade','ftAtt');
+  const decided=list.filter(g=>gameOutcome(g)),wins=decided.filter(g=>gameOutcome(g)==='W').length;
+  $('analysisHeadline').textContent=count?`${count} partidos registrados`:'Empieza tu registro';
+  $('analysisText').textContent=count?`Promedias ${average(list,'points')} puntos, ${average(list,'rebounds')} rebotes y ${average(list,'assists')} asistencias por partido en ${seasonFilter==='all'?'todas las temporadas':seasonFilter}.`:'Registra partidos para generar tu análisis y descubrir tus medias.';
+  $('winRate').textContent=decided.length?`${Math.round(wins/decided.length*100)}%`:'—';
+  $('avgMinutes').textContent=list.some(g=>g.minutes>0)?average(list,'minutes'):'—';
+  $('avgTurnovers').textContent=average(list,'turnovers');
+  $('twoPct').textContent=`${percent(two.made,two.attempts)}${two.attempts?` · ${two.made}/${two.attempts}`:''}`;
+  $('threePct').textContent=`${percent(three.made,three.attempts)}${three.attempts?` · ${three.made}/${three.attempts}`:''}`;
+  $('ftPct').textContent=`${percent(ft.made,ft.attempts)}${ft.attempts?` · ${ft.made}/${ft.attempts}`:''}`;
+  $('allFgPct').textContent=`${percent(fg.made,fg.attempts)}${fg.attempts?` · ${fg.made}/${fg.attempts}`:''}`;
+  $('avgSteals').textContent=average(list,'steals');$('avgBlocks').textContent=average(list,'blocks');$('avgTurnoversCard').textContent=average(list,'turnovers');$('totalGames').textContent=count;
 }
 
-/* COPIAS DE SEGURIDAD */
-function exportData() {
-  const blob=new Blob([JSON.stringify({games,goals,tasks},null,2)],{type:'application/json'});
+/* BACKUPS AND CONFIRMATION */
+function exportData(){
+  const backup={app:'BJ Hub',version:2,exportedAt:new Date().toISOString(),games,goals,tasks};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='bj-hub-backup.json';a.click();URL.revokeObjectURL(url);
+  a.href=url;a.download=`bj-hub-copia-${todayKey()}.json`;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Copia exportada');
 }
-$('importFile').addEventListener('change',async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try {
+$('importFile').addEventListener('change',async event=>{
+  const file=event.target.files?.[0];if(!file)return;
+  try{
+    if(file.size>5*1024*1024)throw new Error('size');
     const data=JSON.parse(await file.text());
-    if(!Array.isArray(data.games)||!Array.isArray(data.goals)||!Array.isArray(data.tasks))throw Error();
-    games=data.games;goals=data.goals;tasks=data.tasks;save();render();toast('Datos importados');
-  } catch {toast('Archivo no válido');}
-  e.target.value='';
+    if(!data||!Array.isArray(data.games)||!Array.isArray(data.goals)||!Array.isArray(data.tasks))throw new Error('format');
+    if(data.games.length>10000||data.goals.length>1000||data.tasks.length>10000)throw new Error('limit');
+    openConfirm('Importar copia','Se sustituirán tus partidos, objetivos y agenda actuales por los del archivo.',()=>{
+      games=data.games.map(normalizeGame);goals=data.goals.map(normalizeGoal);tasks=data.tasks.map(normalizeTask);
+      editingGameId=null;editingTaskId=null;save();resetGameForm();resetTaskForm();render();toast('Copia importada correctamente');
+    });
+  }catch{toast('El archivo no es una copia válida de BJ Hub.');}
+  event.target.value='';
 });
-function resetData() {
-  if(confirm('¿Seguro que quieres borrar partidos, objetivos y agenda? Esta acción no se puede deshacer.')) {
-    games=[];goals=[];tasks=[];save();render();toast('Datos borrados');
-  }
+function openConfirm(title,message,action){
+  $('modalTitle').textContent=title;$('modalMessage').textContent=message;modalAction=action;$('modalBackdrop').style.display='flex';$('modalCancel').focus();
+}
+function closeConfirm(){$('modalBackdrop').style.display='none';modalAction=null;}
+$('modalCancel').addEventListener('click',closeConfirm);
+$('modalConfirm').addEventListener('click',()=>{const action=modalAction;closeConfirm();if(action)action();});
+$('modalBackdrop').addEventListener('click',event=>{if(event.target===$('modalBackdrop'))closeConfirm();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeConfirm();});
+function confirmReset(){
+  openConfirm('Borrar todos los datos','Se borrarán de este dispositivo tus partidos, agenda y objetivos. Esta acción no se puede deshacer.',()=>{
+    games=[];goals=[];tasks=[];seasonFilter='all';editingGameId=null;editingTaskId=null;save();resetGameForm();resetTaskForm();render();toast('Datos borrados');
+  });
 }
 
-$('gameDate').value=dateKey(new Date());
-$('taskDate').value=selectedDate;
-render();
-if('serviceWorker' in navigator) {
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
+/* STARTUP AND PWA */
+$('gameDate').value=todayKey();$('seasonInput').value=seasonForDate(todayKey());$('taskDate').value=selectedDate;
+save();render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
 </body>
 </html>
